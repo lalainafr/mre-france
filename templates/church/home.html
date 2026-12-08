@@ -3,32 +3,54 @@
 <section class="hero">
     <div class="hero-shade"></div>
     <div class="hero-content">
-        <p class="eyebrow light">BIENVENUE À LA MAISON</p>
-        <h1>Une foi vivante.<br /><em>Une vie transformée.</em></h1>
-        <p class="hero-copy">
-            Un lieu pour rencontrer Dieu, grandir ensemble et trouver sa place.
-            Peu importe votre histoire, vous êtes les bienvenus.
+        <p class="eyebrow light" style="letter-spacing: 12px;">ANTOM-PISIAN'NY FIANGONANA
+
+
         </p>
+
+        <br>
+        <h5>
+            <div class="text-slider">
+                <div class="slider-content eyebrow light"">
+                    <p id="sliderText">Vavaka sy <br>fiainam-bavaka</p>
+                </div>
+            </div>
+            <br />
+           
+        </h5>
+
+        <!-- </h1> -->
+        <p class="hero-copy">
+            Toerana hiaonana amin'Andriamanitra, ahatsapana ny kasiky ny Fanahy masina, ary hitombona amin'ny fanarahana an'Andriamaitra, 
+           <br>
+           
+        </p>
+        <br>
         <div class="hero-actions">
             <a class="btn btn-gold" href="#rencontres"
-                >Planifier ma visite <span>↗</span></a
+                >Fotoanatsika isaky ny alahady <span>↗</span></a
             ><a class="text-link light-link" href="#eglise"
-                >Découvrir notre église <span>↓</span></a
+                >Hahafantatra momba ny fiangonana <span>↓</span></a
             >
+        </div>
+        <br><br><br><br>
+        <br><br>
+         <div class="hero-note">
+            <span class="note-line"></span
+            ><span> T O N G A S O A . T O M P O K O . Fifaliana ho anay ny mandray anao.</span>
         </div>
     </div>
 
     <!-- ---- -->
-    <div class="hero-content">
-        <div style="padding-left: 300px">
-            <img class="hero-logo" src="{% static 'img/logo.png'%}" alt="" />
+
+        <div class="hero-logo-container">
+            <img
+                class="hero-logo"
+                src="{% static 'img/logo.png' %}"
+                alt="Logo"
+            />
         </div>
-        <br /><br /><br /><br />
-        <br /><br /><br /><br />
-        <div class="hero-note" style="padding-left: 190px">
-            <span class="note-line"></span
-            ><span>UNE COMMUNAUTÉ · UNE ESPÉRANCE</span>
-        </div>
+
     </div>
 </section>
 <section class="intro section" id="eglise">
@@ -210,4 +232,6 @@
         >Faisons connaissance <span>↗</span></a
     >
 </section>
+<script src="{% static 'js/slider1.js' %}"></script>
+
 {% endblock %}

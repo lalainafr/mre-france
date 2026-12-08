@@ -1,9 +1,6 @@
 {% extends "base.html" %} {% load static%} {%block title %}Maison de Grâce — Une
 église pour aujourd'hui{% endblock %} {% block content %}
 <section class="hero">
-    <div>
-        <img class="hero-logo" src="{% static 'img/logo.png'%}" alt="" />
-    </div>
     <div class="hero-shade"></div>
     <div class="hero-content">
         <p class="eyebrow light">BIENVENUE À LA MAISON</p>
@@ -12,7 +9,6 @@
             Un lieu pour rencontrer Dieu, grandir ensemble et trouver sa place.
             Peu importe votre histoire, vous êtes les bienvenus.
         </p>
-
         <div class="hero-actions">
             <a class="btn btn-gold" href="#rencontres"
                 >Planifier ma visite <span>↗</span></a
@@ -21,9 +17,18 @@
             >
         </div>
     </div>
-    <div class="hero-note">
-        <span class="note-line"></span
-        ><span>UNE COMMUNAUTÉ · UNE ESPÉRANCE</span>
+
+    <!-- ---- -->
+    <div class="hero-content">
+        <div style="padding-left: 300px">
+            <img class="hero-logo" src="{% static 'img/logo.png'%}" alt="" />
+        </div>
+        <br /><br /><br /><br />
+        <br /><br /><br /><br />
+        <div class="hero-note" style="padding-left: 190px">
+            <span class="note-line"></span
+            ><span>UNE COMMUNAUTÉ · UNE ESPÉRANCE</span>
+        </div>
     </div>
 </section>
 <section class="intro section" id="eglise">

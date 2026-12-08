@@ -1,0 +1,45 @@
+{% extends "base.html" %} {% block title %}Nous contacter — Maison de Grâce{%
+endblock %} {% block content %}
+<section class="contact-hero">
+    <p class="eyebrow light">ON AIMERAIT VOUS RENCONTRER</p>
+    <h1>Faisons<br /><em>connaissance.</em></h1>
+    <p>
+        Une question, une demande de prière ou simplement envie de venir ?
+        Écrivez-nous.
+    </p>
+</section>
+<section class="contact-section section">
+    <div>
+        <p class="eyebrow">RESTONS EN LIEN</p>
+        <h2>Nous sommes<br /><em>à votre écoute.</em></h2>
+        <p class="contact-detail">
+            <b>RENDEZ-VOUS</b><br />Chaque dimanche à 10h00<br />Votre adresse,
+            votre ville
+        </p>
+        <p class="contact-detail"><b>EMAIL</b><br />bonjour@votreeglise.fr</p>
+    </div>
+    <form method="post" class="contact-form">
+        {% csrf_token %}<label
+            >Votre nom<input
+                name="name"
+                required
+                placeholder="Nom et prénom" /></label
+        ><label
+            >Votre adresse e-mail<input
+                type="email"
+                name="email"
+                required
+                placeholder="vous@exemple.fr" /></label
+        ><label
+            >Votre message<textarea
+                name="message"
+                rows="5"
+                required
+                placeholder="Comment pouvons-nous vous aider ?"
+            ></textarea></label
+        ><button class="btn btn-dark" type="submit">
+            Envoyer le message <span>↗</span>
+        </button>
+    </form>
+</section>
+{% endblock %}

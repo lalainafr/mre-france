@@ -1,0 +1,208 @@
+{% extends "base.html" %} {% load static%} {%block title %}Maison de Grâce — Une
+église pour aujourd'hui{% endblock %} {% block content %}
+<section class="hero">
+    <div>
+        <img class="hero-logo" src="{% static 'img/logo.png'%}" alt="" />
+    </div>
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+        <p class="eyebrow light">BIENVENUE À LA MAISON</p>
+        <h1>Une foi vivante.<br /><em>Une vie transformée.</em></h1>
+        <p class="hero-copy">
+            Un lieu pour rencontrer Dieu, grandir ensemble et trouver sa place.
+            Peu importe votre histoire, vous êtes les bienvenus.
+        </p>
+
+        <div class="hero-actions">
+            <a class="btn btn-gold" href="#rencontres"
+                >Planifier ma visite <span>↗</span></a
+            ><a class="text-link light-link" href="#eglise"
+                >Découvrir notre église <span>↓</span></a
+            >
+        </div>
+    </div>
+    <div class="hero-note">
+        <span class="note-line"></span
+        ><span>UNE COMMUNAUTÉ · UNE ESPÉRANCE</span>
+    </div>
+</section>
+<section class="intro section" id="eglise">
+    <div class="intro-label">
+        <span class="eyebrow">NOTRE CŒUR</span
+        ><span class="vertical-line"></span
+        ><span class="muted">01 — QUI NOUS SOMMES</span>
+    </div>
+    <div class="intro-main">
+        <h2>Plus qu'un lieu.<br /><em>Une famille.</em></h2>
+        <div class="intro-text">
+            <p>
+                Nous sommes une église évangélique contemporaine, passionnée par
+                Jésus et convaincue que chaque personne a une place dans la
+                famille de Dieu.
+            </p>
+            <p>
+                Nous croyons en une foi authentique, une louange vivante et une
+                communauté qui prend soin les uns des autres.
+            </p>
+            <a class="under-link" href="{% url 'contact' %}"
+                >En savoir plus sur nous <span>↗</span></a
+            >
+        </div>
+    </div>
+</section>
+<section class="gather section" id="rencontres">
+    <div class="gather-image"></div>
+    <div class="gather-content">
+        <p class="eyebrow light">VOTRE DIMANCHE COMMENCE ICI</p>
+        <h2>Il y a une<br /><em>place pour vous.</em></h2>
+        <p>
+            Venez comme vous êtes. Que vous découvriez la foi ou que vous
+            cherchiez une nouvelle famille spirituelle, nous serons heureux de
+            vous accueillir.
+        </p>
+        <div class="service-info">
+            <div>
+                <small>NOTRE RENDEZ-VOUS</small><strong>Chaque dimanche</strong>
+            </div>
+            <div><small>HEURE</small><strong>10h00</strong></div>
+        </div>
+        <a class="btn btn-outline" href="{% url 'contact' %}"
+            >Préparer ma visite <span>↗</span></a
+        >
+    </div>
+</section>
+<section class="values section">
+    <div class="values-heading">
+        <p class="eyebrow">CE QUI NOUS ANIME</p>
+        <h2>Ensemble, avançons<br /><em>avec intention.</em></h2>
+    </div>
+    <div class="value-grid">
+        <article>
+            <span class="value-number">01</span>
+            <div class="value-icon">✳</div>
+            <h3>La foi</h3>
+            <p>
+                Placer Jésus au centre et vivre chaque jour une relation
+                profonde avec Dieu.
+            </p>
+        </article>
+        <article>
+            <span class="value-number">02</span>
+            <div class="value-icon">⌁</div>
+            <h3>La communauté</h3>
+            <p>
+                Grandir ensemble, se soutenir et créer des liens qui ont du
+                sens.
+            </p>
+        </article>
+        <article>
+            <span class="value-number">03</span>
+            <div class="value-icon">↗</div>
+            <h3>La mission</h3>
+            <p>
+                Partager l'espérance et être une présence positive dans notre
+                ville.
+            </p>
+        </article>
+    </div>
+</section>
+<section class="sermons section" id="messages">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">NOURRIR SA FOI</p>
+            <h2>Des paroles qui<br /><em>font grandir.</em></h2>
+        </div>
+        <a class="under-link" href="#messages"
+            >Tous les messages <span>↗</span></a
+        >
+    </div>
+    <div class="sermon-grid">
+        {% for sermon in sermons %}
+        <article class="sermon-card">
+            <div class="sermon-art">
+                <span>MESSAGE · {{ sermon.preached_on|date:"d.m.Y" }}</span
+                ><b>ÉCOUTER<br />LA PAROLE</b>
+            </div>
+            <div class="sermon-meta">
+                <h3>{{ sermon.title }}</h3>
+                <p>{{ sermon.speaker }}</p>
+            </div>
+        </article>
+        {% empty %}
+        <article class="sermon-card">
+            <div class="sermon-art art-one">
+                <span>MESSAGE · À DÉCOUVRIR</span><b>UNE FOI<br />QUI AVANCE</b>
+            </div>
+            <div class="sermon-meta">
+                <h3>La foi au quotidien</h3>
+                <p>Nos enseignements</p>
+            </div>
+        </article>
+        <article class="sermon-card">
+            <div class="sermon-art art-two">
+                <span>MESSAGE · À DÉCOUVRIR</span><b>VIVRE<br />L'ESPÉRANCE</b>
+            </div>
+            <div class="sermon-meta">
+                <h3>Une espérance solide</h3>
+                <p>Nos enseignements</p>
+            </div>
+        </article>
+        <article class="sermon-card">
+            <div class="sermon-art art-three">
+                <span>MESSAGE · À DÉCOUVRIR</span><b>GRANDIR<br />ENSEMBLE</b>
+            </div>
+            <div class="sermon-meta">
+                <h3>La force de la communauté</h3>
+                <p>Nos enseignements</p>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+<section class="events section" id="evenements">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">LA VIE DE L'ÉGLISE</p>
+            <h2>À vivre <em>ensemble.</em></h2>
+        </div>
+        <span class="muted">RENCONTRES &amp; RENDEZ-VOUS</span>
+    </div>
+    <div class="event-list">
+        {% for event in events %}
+        <article class="event-row">
+            <div class="event-date">
+                <b>{{ event.date|date:"d" }}</b
+                ><span>{{ event.date|date:"M Y" }}</span>
+            </div>
+            <div>
+                <h3>{{ event.title }}</h3>
+                <p>{{ event.location }}</p>
+            </div>
+            <p class="event-description">
+                {{ event.description|truncatewords:18 }}
+            </p>
+            <span class="event-arrow">↗</span>
+        </article>
+        {% empty %}
+        <article class="event-row">
+            <div class="event-date"><b>—</b><span>BIENTÔT</span></div>
+            <div>
+                <h3>Nos prochains rendez-vous</h3>
+                <p>Rencontres, prière &amp; partage</p>
+            </div>
+            <p class="event-description">
+                Retrouvez ici les temps forts de la vie de notre communauté.
+            </p>
+            <span class="event-arrow">↗</span>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+<section class="closing">
+    <p class="eyebrow light">ET SI C'ÉTAIT LE DÉBUT DE QUELQUE CHOSE ?</p>
+    <h2>Votre histoire a<br /><em>sa place ici.</em></h2>
+    <a class="btn btn-gold" href="{% url 'contact' %}"
+        >Faisons connaissance <span>↗</span></a
+    >
+</section>
+{% endblock %}

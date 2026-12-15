@@ -189,6 +189,23 @@
      margin-top: 38px
  }
 
+.login-page, .pwd-reset {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f3f4f6;
+    padding: 30px 15px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 480px;
+    border-radius: 16px;
+    background: #ffffff;
+}
+
+
  .btn {
      display: inline-flex;
      align-items: center;

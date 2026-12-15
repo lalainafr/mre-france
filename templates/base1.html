@@ -1,0 +1,5 @@
+{% include 'header.html' %}
+{% if messages %}<div class="flash-wrap">{% for message in messages %}<p class="flash">{{ message }}</p>{% endfor %}
+</div>{% endif %}
+<main>{% block content %}{% endblock %}</main>
+{% include 'footer.html' %}

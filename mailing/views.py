@@ -2,14 +2,17 @@
 from django.shortcuts import render
 from django.contrib import messages
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.views.decorators.http import require_http_methods
 from mailjet_rest import Client
+from django.db.models import Q
 import logging
-import re
 
 from .forms import EmailForm
 
 logger = logging.getLogger(__name__)
+
+User = get_user_model()
 
 
 @require_http_methods(["GET", "POST"])
@@ -24,17 +27,24 @@ def index(request):
             sujet = form.cleaned_data["sujet"]
             message = form.cleaned_data["message"]
 
-            destinataires = [
-                email.strip()
-                for email in form.cleaned_data["destinataires"].split(",")
-                if email.strip()
-            ]
+            # Récupérer les utilisateurs ayant une adresse e-mail
+            # et ayant accepté de recevoir les communications.
+            destinataires = list(
+                User.objects.filter(
+                    is_active=True,
+                    email__isnull=False
+                ).exclude(
+                    email=""
+                ).values_list(
+                    "email", flat=True
+                ).distinct()
+            )
 
-            if not destinataires or any(
-                not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", e)
-                for e in destinataires
-            ):
-                messages.error(request, "Adresse e-mail invalide.")
+            if not destinataires:
+                messages.warning(
+                    request,
+                    "Aucun utilisateur avec une adresse e-mail."
+                )
 
             else:
                 try:
@@ -46,50 +56,63 @@ def index(request):
                         version='v3.1'
                     )
 
-                    data = {
-                        'Messages': [{
-                            "From": {
-                                "Email": settings.MAILJET_SENDER_EMAIL,
-                                "Name": settings.MAILJET_SENDER_NAME
-                            },
-                            "To": [
-                                {"Email": email}
-                                for email in destinataires
-                            ],
-                            "Subject": sujet,
-                            "TextPart": message
-                        }]
-                    }
+                    # Envoyer par groupes de 50 destinataires
+                    for i in range(0, len(destinataires), 50):
 
-                    result = mailjet.send.create(data=data)
-                    response_data = result.json()
+                        groupe = destinataires[i:i + 50]
 
-                    logger.info("Réponse Mailjet : %s", response_data)
+                        data = {
+                            'Messages': [{
+                                "From": {
+                                    "Email": settings.MAILJET_SENDER_EMAIL,
+                                    "Name": settings.MAILJET_SENDER_NAME
+                                },
+                            "To": [{"Email": settings.MAILJET_SENDER_EMAIL}
+                        ],
+                            "Bcc": [{"Email": email}
+                            for email in groupe
+                        ],
+                                "Subject": sujet,
+                                "TextPart": message
+                            }]
+                        }
 
-                    if result.status_code == 200:
-                        messages.success(
-                            request,
-                            "Votre message a été accepté par Mailjet."
-                        )
-                        form = EmailForm()
-                    else:
-                        messages.error(
-                            request,
-                            f"Erreur Mailjet : {response_data}"
-                        )
+                        result = mailjet.send.create(data=data)
 
-                except Exception:
-                    logger.exception("Erreur Mailjet")
-                    messages.error(
+                        if result.status_code != 200:
+                            logger.error(
+                                "Erreur Mailjet : %s",
+                                result.json()
+                            )
+                            raise Exception(
+                                "Échec de l'envoi d'un groupe."
+                            )
+
+                        response = result.json()
+                        message_status = response.get(
+                            "Messages", [{}]
+                        )[0].get("Status")
+
+                        if message_status != "success":
+                            raise Exception(
+                                "Mailjet n'a pas accepté le groupe."
+                            )
+
+                    messages.success(
                         request,
-                        "Erreur pendant l'envoi du message."
+                        f"Message accepté par Mailjet pour "
+                        f"{len(destinataires)} utilisateurs."
                     )
 
-        else:
-            messages.error(
-                request,
-                "Le formulaire contient des erreurs. Vérifiez les champs."
-            )
+                    form = EmailForm()
+
+                except Exception:
+                    logger.exception("Erreur envoi mailing")
+                    messages.error(
+                        request,
+                        "Une erreur est survenue pendant l'envoi. "
+                        "Consultez les logs."
+                    )
 
     return render(request, "mailing/index.html", {
         "form": form

@@ -5,24 +5,27 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-
-ANYMAIL = {
-    'MAILJET_API_KEY':  os.getenv("MAILJET_API_KEY"),
-    'MAILJET_SECRET_KEY': os.getenv("MAILJET_SECRET_KEY"),
-}
+# Configuration Mailjet
+MAILJET_API_KEY = os.getenv("MAILJET_API_KEY")
+MAILJET_SECRET_KEY = os.getenv("MAILJET_SECRET_KEY")
 
 MAILJET_SENDER_EMAIL = os.getenv("MAILJET_SENDER_EMAIL")
 MAILJET_SENDER_NAME = os.getenv("MAILJET_SENDER_NAME")
 
-DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL")
-
-# Emails (développement)
+# Configuration Django / Anymail
 EMAIL_BACKEND = 'anymail.backends.mailjet.EmailBackend'
 
+ANYMAIL = {
+    'MAILJET_API_KEY': MAILJET_API_KEY,
+    'MAILJET_SECRET_KEY': MAILJET_SECRET_KEY,
+}
 
-# DEFAULT_FROM_EMAIL = 'noreply@mre-paris.com'
-SERVER_EMAIL = 'noreply@mre-paris.com'
+DEFAULT_FROM_EMAIL = os.getenv(
+    "DEFAULT_FROM_EMAIL",
+    MAILJET_SENDER_EMAIL
+)
 
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "change-this-secret-key-before-production"

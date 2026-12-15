@@ -189,6 +189,17 @@
      margin-top: 38px
  }
 
+
+
+.mailing-form {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f3f4f6;
+    padding: 30px 15px;
+}
+
 .login-page, .pwd-reset {
     min-height: 75vh;
     display: flex;

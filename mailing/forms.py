@@ -1,23 +1,26 @@
+
 from django import forms
+
 
 class EmailForm(forms.Form):
     sujet = forms.CharField(
-        max_length=200,
-        label="Sujet"
+        label="Sujet",
+        max_length=200
     )
 
     destinataires = forms.CharField(
-        label="Adresses e-mail",
+        label="Destinataires",
         widget=forms.Textarea(attrs={
-            'placeholder': 'email1@gmail.com, email2@gmail.com',
-            'rows': 3
+            "class": "form-control",
+            "rows": 2,
+            "placeholder": "email1@gmail.com, email2@gmail.com"
         })
     )
 
     message = forms.CharField(
         label="Message",
         widget=forms.Textarea(attrs={
-            'rows': 10,
-            'placeholder': 'Écrivez votre message ici...'
+            "class": "form-control",
+            "rows": 6
         })
     )

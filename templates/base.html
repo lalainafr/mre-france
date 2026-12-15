@@ -1,56 +1,26 @@
 {% load static %}
 <!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Une église vivante, une foi authentique, une communauté pour chacun.">
-  <title>{% block title %}Fiangonana - MRE France Les Messagers{% endblock %}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
-<body>
-<header class="site-header">
-  <a class="brand"> 
-    <span class="brand-mark"> 
-        <img src="{% static 'img/logo1.jpg' %}" alt="..."
-            style="width: 60px; padding-right: 25px;
-            "
-        />
-    </span>
-    <span>MRE France Les Messagers<small>LES MESSAGERS · DU REVEIL · EVANGELIQUE</small></span>
-  </a>
-  <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
-  <nav class="main-nav">
-    <a href="{% url 'home' %}#eglise">Fiangonana</a>
-    <a href="{% url 'home' %}#rencontres">Fotoam-bavaka</a>
-    <a href="{% url 'home' %}#messages">Mofon'aina</a>
-    <a href="{% url 'home' %}#evenements">Événements</a>
-    <a class="nav-cta" href="{% url 'contact' %}">Hifandray <span>↗</span></a>
-  </nav>
-</header>
-{% if messages %}<div class="flash-wrap">{% for message in messages %}<p class="flash">{{ message }}</p>{% endfor %}</div>{% endif %}
-<main>{% block content %}{% endblock %}</main>
-<footer class="footer">
-  <div class="footer-top"><div><a class="brand brand-light" href="{% url 'home' %}">
-    <span class="brand-mark">
-         <img src="{% static 'img/logo.jpg' %}" alt="..."
-        style="width: 30px;
-        "
-    />
-    </span>
 
-  </span><span>MRE France Les Messagers<small>MESSAGERS · REVEIL · EVANGELIQUE</small></span>
-  </span></a><p>
-      Phasellus placerat mollis ligula, nec viverra augue. Suspendisse
-                iaculis in leo ut vestibulum. Donec eu velit magna. Maecenas nec
-                nibh vitae mi ultricies dignissim ac quis ante. 
-  </p></div>
-  <div class="footer-links"><a href="{% url 'home' %}#eglise">Fiangonana</a><a href="{% url 'home' %}#rencontres">Fotoam-bavaka</a><a href="{% url 'contact' %}">Hifandray aminay</a></div>
-  <div class="footer-address"><b>AFAKA MANDRAY ANAO</b><p>Alahady · 15h00<br>88 rue Colonel Fabien <br> Cachan - </p></div></div>
-  <div class="footer-bottom"><span>© {% now "Y" %} MRE France Les Messagers. Tous droits réservés.</span><span>Fait avec foi &amp; passion.</span></div>
-</footer>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Une église vivante, une foi authentique, une communauté pour chacun.">
+    <title>{% block title %}Fiangonana - MRE France Les Messagers{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style1.css' %}">
+</head>
+{% include 'header.html' %}
+{% if messages %}<div class="flash-wrap">{% for message in messages %}<p class="flash">{{ message }}</p>{% endfor %}
+</div>{% endif %}
+<main>{% block content %}{% endblock %}</main>
+{% include 'footer.html' %}
+
 <script src="{% static 'js/main.js' %}"></script>
-</body></html>
+</body>
+
+</html>

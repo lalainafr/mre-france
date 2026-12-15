@@ -1,0 +1,58 @@
+{% extends "base-account.html" %}
+{% block title %}Inscription{% endblock %}
+
+{% block content %}
+<div class="login-page">
+    <div class="auth-card card border-0 shadow-sm mx-auto">
+        <div class="card-body p-4 p-md-5">
+
+            <h1 class="h3 fw-bold mb-2">Créer un compte</h1>
+            <p class="text-secondary mb-4">
+                Remplissez les informations ci-dessous.
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+
+                {% for field in form %}
+                <div class="mb-3">
+
+                    <label class="form-label" for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                    <div class="form-text">
+                        {{ field.help_text|safe }}
+                    </div>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                    <div class="text-danger small">
+                        {{ error }}
+                    </div>
+                    {% endfor %}
+
+                </div>
+                {% endfor %}
+
+                <button class="btn btn-primary btn-lg w-100" type="submit">
+                    Créer mon compte
+                </button>
+            </form>
+
+            <p class="text-center small mt-4 mb-0">
+                Déjà inscrit ?
+                <a href="{% url 'accounts:login' %}">
+                    <b>
+                        Se connecter
+                    </b>
+                </a>
+            </p>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

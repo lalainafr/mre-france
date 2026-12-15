@@ -1,0 +1,33 @@
+{% load static %}
+
+<footer class="footer">
+    <div class="footer-top">
+        <div><a class="brand brand-light" href="{% url 'home' %}">
+                <span class="brand-mark">
+                    <img src="{% static 'img/logo.jpg' %}" alt="..." style="width: 30px;
+        " />
+                </span>
+
+                </span><span>MRE France Les Messagers<small>MESSAGERS · REVEIL · EVANGELIQUE</small></span>
+                </span></a>
+            <p>
+                Phasellus placerat mollis ligula, nec viverra augue. Suspendisse
+                iaculis in leo ut vestibulum. Donec eu velit magna. Maecenas nec
+                nibh vitae mi ultricies dignissim ac quis ante.
+            </p>
+        </div>
+        <div class="footer-links"><a href="{% url 'home' %}#eglise">Fiangonana</a><a
+                href="{% url 'home' %}#rencontres">Fotoam-bavaka</a><a href="{% url 'contact' %}">Hifandray
+                aminay</a></div>
+        <div class="footer-address"><b>AFAKA MANDRAY ANAO</b>
+            <p>Alahady · 15h00<br>88 rue Colonel Fabien <br> Cachan - </p>
+        </div>
+    </div>
+    <div class="footer-bottom"><span>© {% now "Y" %} MRE France Les Messagers. Tous droits
+            réservés.</span><span>Fait avec foi &amp; passion.</span></div>
+</footer>
+
+<!-- <script src="{% static 'js/main.js' %}"></script>
+</body> -->
+
+<!-- </html> -->

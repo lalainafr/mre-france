@@ -1,0 +1,49 @@
+{% extends "base-account.html" %}
+{% block title %}Mailing{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid d-flex justify-content-center align-items-center min-vh-100">
+
+
+    <div class="card shadow-sm border-0 p-4" style="width: 100%; max-width: 480px; border-radius: 12px;">
+
+        <h4 class="text-center mb-4">✉️ Envoyer un message</h4>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Sujet</label>
+                <input type="text" name="sujet" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Message</label>
+                <textarea name="message" class="form-control" rows="6" required></textarea>
+            </div>
+
+            <div class="alert alert-info">
+                Ce message sera envoyé aux utilisateurs actifs
+                ayant accepté de recevoir les communications.
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Envoyer à tous les utilisateurs
+            </button>
+        </form>
+
+    </div>
+
+</div>
+{% endblock %}

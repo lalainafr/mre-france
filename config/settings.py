@@ -5,12 +5,24 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-MAILJET_API_KEY = os.getenv("MAILJET_API_KEY")
-MAILJET_SECRET_KEY = os.getenv("MAILJET_SECRET_KEY")
+
+ANYMAIL = {
+    'MAILJET_API_KEY':  os.getenv("MAILJET_API_KEY"),
+    'MAILJET_SECRET_KEY': os.getenv("MAILJET_SECRET_KEY"),
+}
+
 MAILJET_SENDER_EMAIL = os.getenv("MAILJET_SENDER_EMAIL")
 MAILJET_SENDER_NAME = os.getenv("MAILJET_SENDER_NAME")
 
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL")
+
+# Emails (développement)
+EMAIL_BACKEND = 'anymail.backends.mailjet.EmailBackend'
+
+
+# DEFAULT_FROM_EMAIL = 'noreply@mre-paris.com'
+SERVER_EMAIL = 'noreply@mre-paris.com'
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "change-this-secret-key-before-production"
@@ -20,7 +32,7 @@ ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 INSTALLED_APPS = [
     "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
     "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles",
-    "church","mailing","accounts",
+    "church","mailing","accounts","anymail"
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -86,8 +98,6 @@ LOGOUT_REDIRECT_URL = "accounts:login"
 # Templates
 TEMPLATES[0]['DIRS'] = [BASE_DIR / 'templates']
 
-# Emails (développement)
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 
 # Sécurité des sessions

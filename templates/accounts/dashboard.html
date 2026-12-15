@@ -1,36 +1,52 @@
-{% extends "base.html" %}
+{% extends "base-account.html" %}
 {% block title %}Tableau de bord{% endblock %}
 {% block content %}
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-    <div>
-        <p class="text-primary fw-semibold mb-1">ESPACE PERSONNEL</p>
-        <h1 class="h2 fw-bold mb-1">Bonjour {{ user.first_name|default:user.username }} 👋</h1>
-        <p class="text-secondary mb-0">Vous êtes connecté à votre compte.</p>
-    </div>
-    <a href="{% url 'accounts:profile' %}" class="btn btn-primary">Gérer mon profil</a>
-</div>
-<div class="row g-4">
-    <div class="col-md-6">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body p-4">
-                <div class="text-primary mb-3">MON COMPTE</div>
-                <h2 class="h5">Informations personnelles</h2>
-                <p class="mb-1"><strong>Utilisateur :</strong> {{ user.username }}</p>
-                <p class="mb-1"><strong>E-mail :</strong> {{ user.email|default:"Non renseigné" }}</p>
-                <p class="mb-0"><strong>Inscrit le :</strong> {{ user.date_joined|date:"d/m/Y" }}</p>
+
+
+< <div class="pwd-reset">
+    <div class="card-body p-4 p-md-5">
+
+        <div class="justify-content-between align-items-center gap-3 m-4">
+            <div>
+                <h1 class="h2 fw-bold mb-1">
+                    <span class="text-secondary">
+
+                        Bonjour
+                    </span>
+                    {{ user.first_name|default:user.username }}
+                </h1>
+                <p class="text-secondary mb-0">Vous êtes connecté à votre compte.</p>
+            </div>
+            <br>
+            <div>
+                <a href="{% url 'accounts:profile' %}" class="btn btn-primary">Gérer mon profil</a>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <div class="text-primary mb-3">MON COMPTE</div>
+                        <h2 class="h5">Informations personnelles</h2>
+                        <p class="mb-1"><strong>Utilisateur :</strong> {{ user.username }}</p>
+                        <p class="mb-1"><strong>E-mail :</strong> {{ user.email|default:"Non renseigné" }}</p>
+                        <p class="mb-0"><strong>Inscrit le :</strong> {{ user.date_joined|date:"d/m/Y" }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <div class="text-primary mb-3">SÉCURITÉ</div>
+                        <h2 class="h5">Mot de passe</h2>
+                        <p class="text-secondary">Pensez à utiliser un mot de passe long et unique.</p><a
+                            href="{% url 'accounts:password_change' %}" class="btn btn-outline-primary">Modifier mon mot
+                            de
+                            passe</a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-    <div class="col-md-6">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body p-4">
-                <div class="text-primary mb-3">SÉCURITÉ</div>
-                <h2 class="h5">Mot de passe</h2>
-                <p class="text-secondary">Pensez à utiliser un mot de passe long et unique.</p><a
-                    href="{% url 'accounts:password_change' %}" class="btn btn-outline-primary">Modifier mon mot de
-                    passe</a>
-            </div>
-        </div>
     </div>
-</div>
-{% endblock %}
+    {% endblock %}

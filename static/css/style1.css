@@ -189,8 +189,6 @@
      margin-top: 38px
  }
 
-
-
 .mailing-form {
     min-height: 100vh;
     display: flex;
@@ -207,6 +205,9 @@
     align-items: center;
     background: #f3f4f6;
     padding: 30px 15px;
+}
+.pwd-change {
+    background: #f3f4f6;
 }
 
 .auth-card {

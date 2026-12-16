@@ -1,4 +1,5 @@
 {% extends "base-account.html" %}
+{%load static%}
 {% block title %}Tableau de bord{% endblock %}
 {% block content %}
 
@@ -9,13 +10,17 @@
         <div class="justify-content-between align-items-center gap-3 m-4">
             <div>
                 <h1 class="h2 fw-bold mb-1">
+                    <spam>
+                        <img src="{% static 'img/dashboard.jpg' %}" alt="..."
+                            style="width: 60px; border-radius: 10%;" />
+                    </spam>
                     <span class="text-secondary">
-
                         Bonjour
                     </span>
                     {{ user.first_name|default:user.username }}
                 </h1>
-                <p class="text-secondary mb-0">Vous êtes connecté à votre compte.</p>
+                <br>
+                <p class="text-secondary mb-0 small">Vous êtes connecté à votre compte.</p>
             </div>
             <br>
             <div>

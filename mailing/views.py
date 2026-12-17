@@ -9,12 +9,13 @@ import logging
 from .forms import EmailForm
 from django.utils import timezone
 from .models import Message
-
+from django.shortcuts import render, get_object_or_404, redirect
 
 logger = logging.getLogger(__name__)
 
 User = get_user_model()
 
+# CERATE : Créer un message
 
 @require_http_methods(["GET", "POST"])
 def index(request):
@@ -141,13 +142,68 @@ def index(request):
         "form": form,
     })
     
-    
-    
-from django.shortcuts import render, get_object_or_404
-from .models import Message
 
-def message_detail(request, pk):
+# # DETAIL : Détail du message
+
+# def message_detail(request, pk):
+#     message = get_object_or_404(Message, pk=pk)
+#     return render(request, 'mailing/message_detail.html', {
+#         'message': message
+# })
+
+
+# READ : Liste des messages
+def liste_messages(request):
+    messages_list = Message.objects.all()
+
+    return render(request, 'messages/liste.html', {
+        'messages_list': messages_list
+    })
+
+
+# READ : Détail d'un message
+def detail_message(request, pk):
     message = get_object_or_404(Message, pk=pk)
-    return render(request, 'mailing/message_detail.html', {
+
+    return render(request, 'messages/detail.html', {
         'message': message
-})
+    })
+
+
+# EDIT : Modifier un message
+def modifier_message(request, pk):
+    message = get_object_or_404(Message, pk=pk)
+
+    if request.method == 'POST':
+        sujet = request.POST.get('sujet', '').strip()
+        verset = request.POST.get('verset', '').strip()
+        contenu = request.POST.get('contenu', '').strip()
+
+        if not sujet or not contenu:
+            messages.error(request, "Le sujet et le contenu sont obligatoires.")
+        else:
+            message.sujet = sujet
+            message.verset = verset
+            message.contenu = contenu
+            message.save()
+
+            messages.success(request, "Message modifié avec succès.")
+            return redirect('liste_messages')
+
+    return render(request, 'messages/modifier.html', {
+        'message': message
+    })
+
+
+# DELETE : Supprimer un message
+def supprimer_message(request, pk):
+    message = get_object_or_404(Message, pk=pk)
+
+    if request.method == 'POST':
+        message.delete()
+        messages.success(request, "Message supprimé avec succès.")
+        return redirect('liste_messages')
+
+    return render(request, 'messages/supprimer.html', {
+        'message': message
+    })

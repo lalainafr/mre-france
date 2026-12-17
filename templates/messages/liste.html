@@ -1,0 +1,375 @@
+{% extends "base-account.html" %}
+{% load static %}
+
+{% block title %}Liste des messages{% endblock %}
+
+{% block content %}
+
+<style>
+    .messages-page {
+        max-width: 1200px;
+        margin: 35px auto;
+        padding: 0 15px;
+        color: #343a40;
+    }
+
+    .messages-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .messages-header h3 {
+        font-size: 23px;
+        font-weight: 600;
+        color: #253044;
+        margin: 0;
+    }
+
+    .messages-header p {
+        font-size: 13px;
+        color: #8992a3;
+        margin: 6px 0 0;
+    }
+
+    .messages-card {
+        background: #fff;
+        border: 1px solid #edf0f4;
+        border-radius: 12px;
+        box-shadow: 0 5px 25px rgba(30, 45, 70, .035);
+        overflow: hidden;
+    }
+
+    .messages-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 25px;
+        border-bottom: 1px solid #f0f1f4;
+        background: #fcfcfd;
+    }
+
+    .messages-card-header h5 {
+        font-size: 14px;
+        font-weight: 600;
+        color: #39465b;
+        margin: 0;
+    }
+
+    .messages-count {
+        font-size: 11px;
+        color: #8992a3;
+        background: #f0f2f6;
+        padding: 6px 11px;
+        border-radius: 20px;
+    }
+
+    .messages-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0;
+    }
+
+    .messages-table thead th {
+        background: #fafbfc;
+        color: #929baa;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .8px;
+        padding: 16px 18px;
+        border-bottom: 1px solid #edf0f4;
+        white-space: nowrap;
+    }
+
+    .messages-table tbody td {
+        padding: 17px 18px;
+        font-size: 13px;
+        color: #667085;
+        border-bottom: 1px solid #f1f2f5;
+        vertical-align: middle;
+    }
+
+    .messages-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .messages-table tbody tr {
+        transition: background .2s;
+    }
+
+    .messages-table tbody tr:hover {
+        background: #fafbfe;
+    }
+
+    .subject-cell {
+        color: #344054 !important;
+        font-weight: 600;
+        min-width: 160px;
+    }
+
+    .verse-cell {
+        color: #8992a3 !important;
+        max-width: 190px;
+    }
+
+    .date-cell {
+        white-space: nowrap;
+        font-size: 12px !important;
+    }
+
+    .recipient-cell {
+        color: #475467 !important;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .status-sent {
+        background: #eaf7ef;
+        color: #318454;
+    }
+
+    .status-pending {
+        background: #fff5e5;
+        color: #bd842e;
+    }
+
+    .action-group {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .action-btn {
+        width: 31px;
+        height: 31px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        font-size: 11px;
+        text-decoration: none;
+        transition: all .2s;
+        border: 1px solid transparent;
+    }
+
+    .action-view {
+        color: #52749d;
+        background: #eff5fb;
+        border-color: #e5edf6;
+    }
+
+    .action-edit {
+        color: #8a743e;
+        background: #fbf7eb;
+        border-color: #f3edda;
+    }
+
+    .action-delete {
+        color: #bf6666;
+        background: #fcf0f0;
+        border-color: #f7e5e5;
+    }
+
+    .action-view:hover {
+        background: #dfeaf6;
+        color: #365b83;
+    }
+
+    .action-edit:hover {
+        background: #f4edda;
+        color: #715c2c;
+    }
+
+    .action-delete:hover {
+        background: #f7dddd;
+        color: #a53e3e;
+    }
+
+    .empty-state {
+        padding: 55px 20px !important;
+        text-align: center;
+    }
+
+    .empty-state i {
+        font-size: 30px;
+        color: #c3cad5;
+        margin-bottom: 15px;
+    }
+
+    .empty-state strong {
+        display: block;
+        color: #475467;
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+    .empty-state span {
+        font-size: 12px;
+        color: #98a2b3;
+    }
+
+    .messages-alert {
+        border: none;
+        border-radius: 8px;
+        font-size: 13px;
+        padding: 12px 16px;
+    }
+
+    @media(max-width: 768px) {
+        .messages-header h3 {
+            font-size: 20px;
+        }
+
+        .messages-card-header {
+            padding: 17px;
+        }
+
+        .messages-table thead th,
+        .messages-table tbody td {
+            padding: 13px 12px;
+        }
+    }
+</style>
+
+<div class="messages-page">
+
+    <!-- En-tête -->
+    <div class="messages-header">
+        <div>
+            <h3>Mes messages</h3>
+            <p>Consultez et gérez vos messages et leurs envois.</p>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    {% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-info messages-alert">
+        <i class="fa-solid fa-circle-info me-2"></i>
+        {{ message }}
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <!-- Tableau -->
+    <div class="messages-card">
+
+        <div class="messages-card-header">
+            <h5>
+                <i class="fa-regular fa-envelope me-2"></i>
+                Historique des messages
+            </h5>
+
+            <span class="messages-count">
+                {{ messages_list|length }} message{{ messages_list|length|pluralize }}
+            </span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="messages-table">
+
+                <thead>
+                    <tr>
+                        <th>Sujet</th>
+                        <th>Verset</th>
+                        <th>Date de création</th>
+                        <th>Destinataires</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for msg in messages_list %}
+                    <tr>
+
+                        <td class="subject-cell">
+                            {{ msg.sujet }}
+                        </td>
+
+                        <td class="verse-cell">
+                            {{ msg.verset|default:"—"|truncatechars:40 }}
+                        </td>
+
+                        <td class="date-cell">
+                            <i class="fa-regular fa-calendar me-1"></i>
+                            {{ msg.date_creation|date:"d/m/Y H:i" }}
+                        </td>
+
+                        <td class="recipient-cell">
+                            {{ msg.nombre_destinataires }}
+                        </td>
+
+                        <td>
+                            {% if msg.envoye %}
+                            <span class="status-badge status-sent">
+                                <i class="fa-solid fa-circle-check"></i>
+                                Envoyé
+                            </span>
+                            {% else %}
+                            <span class="status-badge status-pending">
+                                <i class="fa-regular fa-clock"></i>
+                                Non envoyé
+                            </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="action-group">
+
+                                <a href="{% url 'detail_message' msg.pk %}" class="action-btn action-view"
+                                    title="Consulter">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+
+                                <a href="{% url 'modifier_message' msg.pk %}" class="action-btn action-edit"
+                                    title="Modifier">
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+
+                                <a href="{% url 'supprimer_message' msg.pk %}" class="action-btn action-delete"
+                                    title="Supprimer">
+                                    <i class="fa-solid fa-trash"></i>
+                                </a>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            <i class="fa-regular fa-envelope-open d-block"></i>
+                            <strong>Aucun message disponible</strong>
+                            <span>Vos messages apparaîtront ici.</span>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

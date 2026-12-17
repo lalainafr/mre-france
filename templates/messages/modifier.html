@@ -1,0 +1,352 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .edit-page {
+        background: fbfaf6;
+        min-height: 90vh;
+        padding: 45px 20px;
+    }
+
+    .edit-card {
+        max-width: 1000px;
+        margin: auto;
+        background: #fff;
+        border: 1px solid #e8edf3;
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(30, 50, 80, 0.045);
+        overflow: hidden;
+    }
+
+    /* En-tête */
+    .edit-header {
+        padding: 30px 38px;
+        background: linear-gradient(120deg, #ffffff, #f8fafd);
+        border-bottom: 1px solid #edf0f4;
+    }
+
+    .header-icon {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #edf3fa;
+        color: #426b98;
+        border-radius: 12px;
+        font-size: 19px;
+    }
+
+    .edit-header h4 {
+        font-size: 21px;
+        font-weight: 650;
+        color: #25364a;
+        margin: 0;
+    }
+
+    .edit-header p {
+        color: #8793a2;
+        font-size: 14px;
+        margin: 5px 0 0;
+    }
+
+    /* Corps */
+    .edit-body {
+        padding: 38px;
+    }
+
+    .form-section {
+        margin-bottom: 30px;
+    }
+
+    .section-heading {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 13px;
+    }
+
+    .section-icon {
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f0f4f8;
+        color: #52779e;
+        border-radius: 10px;
+        font-size: 15px;
+        flex-shrink: 0;
+    }
+
+    .section-title {
+        font-size: 14px;
+        font-weight: 650;
+        color: #34445a;
+        margin: 0;
+    }
+
+    .section-description {
+        font-size: 12px;
+        color: #98a2b0;
+        margin: 3px 0 0;
+    }
+
+    /* Contenants des textes */
+    .custom-input {
+        width: 100%;
+        border: 1px solid #e0e6ed;
+        border-radius: 11px;
+        padding: 16px 18px;
+        font-size: 15px;
+        color: #344054;
+        background: #fcfdff;
+        outline: none;
+        transition: all .25s ease;
+        box-sizing: border-box;
+    }
+
+    .custom-input:hover {
+        border-color: #c5d2e0;
+        background: #fff;
+    }
+
+    .custom-input:focus {
+        border-color: #7395b8;
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(75, 120, 165, .09);
+    }
+
+    .custom-input::placeholder {
+        color: #aab4c0;
+        font-size: 14px;
+    }
+
+    input.custom-input {
+        height: 56px;
+        font-weight: 500;
+    }
+
+    textarea.custom-input {
+        resize: vertical;
+        line-height: 1.8;
+        padding: 19px 20px;
+        min-height: 140px;
+    }
+
+    textarea.verse-input {
+        min-height: 125px;
+        background: #fbfcfe;
+    }
+
+    textarea.content-input {
+        min-height: 260px;
+        font-size: 15px;
+        line-height: 1.9;
+    }
+
+    .input-info {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 7px;
+        font-size: 11px;
+        color: #a0a9b5;
+    }
+
+    /* Séparateur */
+    .section-divider {
+        border: 0;
+        border-top: 1px solid #edf0f4;
+        margin: 30px 0;
+    }
+
+    /* Boutons */
+    .edit-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding-top: 25px;
+        border-top: 1px solid #edf0f4;
+        margin-top: 35px;
+    }
+
+    .btn-edit {
+        padding: 11px 22px;
+        font-size: 13px;
+        font-weight: 550;
+        border-radius: 8px;
+        transition: all .2s ease;
+    }
+
+    .btn-save {
+        background: #365f8d;
+        border: 1px solid #365f8d;
+        color: white;
+    }
+
+    .btn-save:hover {
+        background: #294d76;
+        color: white;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(54, 95, 141, .15);
+    }
+
+    .btn-cancel {
+        background: #fff;
+        border: 1px solid #dfe5ec;
+        color: #647184;
+        text-decoration: none;
+    }
+
+    .btn-cancel:hover {
+        background: #f5f7fa;
+        color: #344054;
+    }
+
+    @media(max-width: 768px) {
+        .edit-page {
+            padding: 20px 10px;
+        }
+
+        .edit-header,
+        .edit-body {
+            padding: 22px;
+        }
+
+        .edit-footer {
+            flex-direction: column-reverse;
+            align-items: stretch;
+        }
+
+        .edit-footer .btn {
+            width: 100%;
+        }
+
+        textarea.content-input {
+            min-height: 220px;
+        }
+    }
+</style>
+
+<div class="edit-page">
+
+    <div class="edit-card">
+
+        <!-- En-tête -->
+        <div class="edit-header">
+            <div class="d-flex align-items-center gap-3">
+                <div class="header-icon">
+                    <i class="fas fa-pen-to-square"></i>
+                </div>
+
+                <div>
+                    <h4>Modifier le message</h4>
+                    <p>Actualisez et personnalisez les informations de votre message.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulaire -->
+        <div class="edit-body">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <!-- Sujet -->
+                <div class="form-section">
+
+                    <div class="section-heading">
+                        <div class="section-icon">
+                            <i class="fas fa-heading"></i>
+                        </div>
+
+                        <div>
+                            <h6 class="section-title">Sujet du message</h6>
+                            <p class="section-description">
+                                Donnez un titre clair à votre message.
+                            </p>
+                        </div>
+                    </div>
+
+                    <input type="text" name="sujet" class="custom-input" value="{{ message.sujet }}"
+                        placeholder="Exemple : La puissance de la foi..." required>
+
+                </div>
+
+                <hr class="section-divider">
+
+                <!-- Verset -->
+                <div class="form-section">
+
+                    <div class="section-heading">
+                        <div class="section-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+
+                        <div>
+                            <h6 class="section-title">Verset biblique</h6>
+                            <p class="section-description">
+                                Ajoutez le passage biblique associé au message.
+                            </p>
+                        </div>
+                    </div>
+
+                    <textarea name="verset" class="custom-input verse-input" rows="4"
+                        placeholder="Saisissez ici le verset biblique...">{{ message.verset }}</textarea>
+
+                </div>
+
+                <hr class="section-divider">
+
+                <!-- Contenu -->
+                <div class="form-section">
+
+                    <div class="section-heading">
+                        <div class="section-icon">
+                            <i class="fas fa-align-left"></i>
+                        </div>
+
+                        <div>
+                            <h6 class="section-title">Contenu du message</h6>
+                            <p class="section-description">
+                                Développez votre message avec tous les détails nécessaires.
+                            </p>
+                        </div>
+                    </div>
+
+                    <textarea name="contenu" class="custom-input content-input" rows="10"
+                        placeholder="Rédigez le contenu complet de votre message..."
+                        required>{{ message.contenu }}</textarea>
+
+                    <div class="input-info">
+                        <i class="fas fa-align-justify me-1"></i>
+                        Zone de rédaction du message
+                    </div>
+
+                </div>
+
+                <!-- Actions -->
+                <div class="edit-footer">
+
+                    <a href="{% url 'liste_messages' %}" class="btn btn-edit btn-cancel">
+                        <i class="fas fa-arrow-left me-2"></i>
+                        Annuler
+                    </a>
+
+                    <button type="submit" class="btn btn-edit btn-save">
+                        <i class="fas fa-check me-2"></i>
+                        Enregistrer les modifications
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -6,6 +6,6 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("", views.home, name="home"),
     path("contact/", views.contact, name="contact"),
-    path('message-mailing', include('mailing.urls')),
+    path('message-mailing/', include('mailing.urls')),
     path('accounts/', include('accounts.urls')),
 ]

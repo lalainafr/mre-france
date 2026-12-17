@@ -1,0 +1,304 @@
+{% extends "base-account.html" %}
+{% load static %}
+
+{% block title %}Détail du message{% endblock %}
+
+{% block content %}
+
+<style>
+    .message-detail {
+        max-width: 1000px;
+        margin: 35px auto;
+        padding: 0 15px;
+        color: #343a40;
+    }
+
+    .detail-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .detail-header h3 {
+        font-size: 23px;
+        font-weight: 600;
+        margin: 0;
+        color: #253044;
+    }
+
+    .detail-header p {
+        font-size: 13px;
+        color: #8992a3;
+        margin: 6px 0 0;
+    }
+
+    .message-card {
+        background: #fff;
+        border: 1px solid #edf0f4;
+        border-radius: 12px;
+        box-shadow: 0 5px 25px rgba(30, 45, 70, .035);
+        overflow: hidden;
+    }
+
+    .message-card-header {
+        padding: 25px 30px;
+        border-bottom: 1px solid #f0f1f4;
+        background: #fcfcfd;
+    }
+
+    .message-card-header h4 {
+        font-size: 20px;
+        font-weight: 600;
+        color: #273449;
+        margin: 12px 0 0;
+    }
+
+    .message-card-body {
+        padding: 30px;
+    }
+
+    .message-label {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #9aa3b2;
+        margin-bottom: 10px;
+    }
+
+    .message-value {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #525d70;
+    }
+
+    .message-verse {
+        padding: 16px 20px;
+        background: #f8f9fc;
+        border-left: 3px solid #8798bd;
+        border-radius: 4px;
+        font-size: 14px;
+        color: #59677e;
+        line-height: 1.8;
+    }
+
+    .message-content {
+        white-space: pre-line;
+        line-height: 1.9;
+        font-size: 14px;
+        color: #4c5668;
+    }
+
+    .message-divider {
+        border: 0;
+        border-top: 1px solid #f0f1f4;
+        margin: 25px 0;
+    }
+
+    .message-info {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .info-item {
+        background: #fafbfc;
+        border: 1px solid #f0f1f4;
+        border-radius: 8px;
+        padding: 15px;
+    }
+
+    .info-item small {
+        display: block;
+        color: #929baa;
+        font-size: 11px;
+        margin-bottom: 8px;
+    }
+
+    .info-item strong {
+        color: #39465b;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .status-sent {
+        background: #eaf7ef;
+        color: #318454;
+    }
+
+    .status-pending {
+        background: #fff5e5;
+        color: #bd842e;
+    }
+
+    .message-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 18px 30px;
+        border-top: 1px solid #f0f1f4;
+        background: #fcfcfd;
+    }
+
+    .btn-light-custom,
+    .btn-edit-custom {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 16px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: .2s;
+    }
+
+    .btn-light-custom {
+        color: #667085;
+        border: 1px solid #e6e9ef;
+        background: #fff;
+    }
+
+    .btn-edit-custom {
+        color: #fff;
+        background: #526b96;
+        border: 1px solid #526b96;
+    }
+
+    .btn-light-custom:hover {
+        background: #f3f5f8;
+        color: #344054;
+    }
+
+    .btn-edit-custom:hover {
+        background: #40577f;
+        color: #fff;
+    }
+
+    @media(max-width: 650px) {
+        .message-info {
+            grid-template-columns: 1fr;
+        }
+
+        .message-card-body,
+        .message-card-header {
+            padding: 20px;
+        }
+
+        .message-actions {
+            padding: 15px 20px;
+        }
+    }
+</style>
+
+<div class="message-detail">
+
+    <div class="detail-header">
+        <div>
+            <h3>Détail du message</h3>
+            <p>Consultez les informations et le contenu de votre message.</p>
+        </div>
+
+        <a href="{% url 'liste_messages' %}" class="btn-light-custom">
+            <i class="fa-solid fa-arrow-left"></i>
+            Retour
+        </a>
+    </div>
+
+    <div class="message-card">
+
+        <div class="message-card-header">
+            <span class="status-badge {% if message.envoye %}status-sent{% else %}status-pending{% endif %}">
+                <i class="fa-solid {% if message.envoye %}fa-circle-check{% else %}fa-clock{% endif %}"></i>
+                {% if message.envoye %}Envoyé{% else %}En attente d'envoi{% endif %}
+            </span>
+
+            <h4>{{ message.sujet }}</h4>
+        </div>
+
+        <div class="message-card-body">
+
+            {% if message.verset %}
+            <div class="mb-4">
+                <div class="message-label">
+                    <i class="fa-solid fa-book-open me-2"></i>Verset biblique
+                </div>
+
+                <div class="message-verse">
+                    {{ message.verset|linebreaksbr }}
+                </div>
+            </div>
+            {% endif %}
+
+            <div>
+                <div class="message-label">
+                    <i class="fa-regular fa-message me-2"></i>Contenu du message
+                </div>
+
+                <div class="message-content">
+                    {{ message.contenu }}
+                </div>
+            </div>
+
+            <hr class="message-divider">
+
+            <div class="message-info">
+
+                <div class="info-item">
+                    <small><i class="fa-regular fa-calendar me-1"></i> Date de création</small>
+                    <strong>{{ message.date_creation|date:"d/m/Y à H:i" }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <small><i class="fa-solid fa-users me-1"></i> Destinataires</small>
+                    <strong>{{ message.nombre_destinataires }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <small><i class="fa-regular fa-paper-plane me-1"></i> Date d'envoi</small>
+                    <strong>
+                        {% if message.date_envoi %}
+                        {{ message.date_envoi|date:"d/m/Y à H:i" }}
+                        {% else %}
+                        Non envoyé
+                        {% endif %}
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="message-actions">
+
+            <a href="{% url 'liste_messages' %}" class="btn-light-custom">
+                Fermer
+            </a>
+
+            <a href="{% url 'modifier_message' message.pk %}" class="btn-edit-custom">
+                <i class="fa-solid fa-pen-to-square"></i>
+                Modifier le message
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

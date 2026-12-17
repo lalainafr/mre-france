@@ -127,13 +127,13 @@
             <p class="eyebrow">MOFON'AINA</p>
             <h2>Tenin'Andriamanitra<br /><em>mampahery </em></h2>
         </div>
-        <a class="under-link" href="#messages">Tous les messages <span>↗</span></a>
+        <a class="under-link" href="{% url 'liste_messages'%}">Tous les messages <span>↗</span></a>
     </div>
     <div class="sermon-grid">
         {% for message in messages %}
         <article class="sermon-card">
             <div class="sermon-art">
-                <a href="{% url 'message_detail' message.pk %}" class="btn-detail">
+                <a href="{% url 'detail_message' message.pk %}" class="btn-detail">
 
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <i class="fa-solid fa-circle-arrow-right" style="font-size: 10px;"></i>

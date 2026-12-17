@@ -1,63 +1,55 @@
-{% extends "base.html" %} {% load static%} {%block title %}Maison de Grâce — Une
+{% extends "base.html" %} {% load static%}
+{%block title %}Maison de Grâce — Une
 église pour aujourd'hui{% endblock %} {% block content %}
 <section class="hero">
     <div class="hero-shade"></div>
     <div class="hero-content">
         <p class="eyebrow light" style="letter-spacing: 12px;">ANTOM-PISIAN'NY FIANGONANA
-
-
         </p>
 
         <br>
         <h5>
             <div class="text-slider">
-                <div class="slider-content eyebrow light"">
+                <div class="slider-content eyebrow light">
                     <p id="sliderText">Vavaka sy <br>fiainam-bavaka</p>
                 </div>
             </div>
             <br />
-           
+
         </h5>
 
         <!-- </h1> -->
         <p class="hero-copy">
-            Toerana hiaonana amin'Andriamanitra, ahatsapana ny kasiky ny Fanahy masina, ary hitombona amin'ny fanarahana an'Andriamaitra, 
-           <br>
-           
+            Toerana hiaonana amin'Andriamanitra, ahatsapana ny kasiky ny Fanahy masina, ary hitombona amin'ny fanarahana
+            an'Andriamaitra,
+            <br>
+
         </p>
         <br>
         <div class="hero-actions">
-            <a class="btn btn-gold" href="#rencontres"
-                >Fotoanatsika isaky ny alahady <span>↗</span></a
-            ><a class="text-link light-link" href="#eglise"
-                >Hahafantatra momba ny fiangonana <span>↓</span></a
-            >
+            <a class="btn btn-gold" href="#rencontres">Fotoanatsika isaky ny alahady <span>↗</span></a><a
+                class="text-link light-link" href="#eglise">Hahafantatra momba ny fiangonana <span>↓</span></a>
         </div>
         <br><br><br><br>
         <br><br>
-         <div class="hero-note">
-            <span class="note-line"></span
-            ><span> T O N G A S O A . T O M P O K O . Fifaliana ho anay ny mandray anao.</span>
+        <div class="hero-note">
+            <span class="note-line"></span><span> T O N G A S O A . T O M P O K O . Fifaliana ho anay ny mandray
+                anao.</span>
         </div>
     </div>
 
     <!-- ---- -->
 
-        <div class="hero-logo-container">
-            <img
-                class="hero-logo"
-                src="{% static 'img/logo.png' %}"
-                alt="Logo"
-            />
-        </div>
+    <div class="hero-logo-container">
+        <img class="hero-logo" src="{% static 'img/logo.png' %}" alt="Logo" />
+    </div>
 
     </div>
 </section>
 <section class="intro section" id="eglise">
     <div class="intro-label">
-        <span class="eyebrow">NOTRE CŒUR</span
-        ><span class="vertical-line"></span
-        ><span class="muted">01 — QUI NOUS SOMMES</span>
+        <span class="eyebrow">NOTRE CŒUR</span><span class="vertical-line"></span><span class="muted">01 — QUI NOUS
+            SOMMES</span>
     </div>
     <div class="intro-main">
         <h2>Plus qu'un lieu.<br /><em>Une famille.</em></h2>
@@ -71,9 +63,7 @@
                 Nous croyons en une foi authentique, une louange vivante et une
                 communauté qui prend soin les uns des autres.
             </p>
-            <a class="under-link" href="{% url 'contact' %}"
-                >En savoir plus sur nous <span>↗</span></a
-            >
+            <a class="under-link" href="{% url 'contact' %}">En savoir plus sur nous <span>↗</span></a>
         </div>
     </div>
 </section>
@@ -93,9 +83,7 @@
             </div>
             <div><small>HEURE</small><strong>10h00</strong></div>
         </div>
-        <a class="btn btn-outline" href="{% url 'contact' %}"
-            >Préparer ma visite <span>↗</span></a
-        >
+        <a class="btn btn-outline" href="{% url 'contact' %}">Préparer ma visite <span>↗</span></a>
     </div>
 </section>
 <section class="values section">
@@ -136,44 +124,62 @@
 <section class="sermons section" id="messages">
     <div class="section-head">
         <div>
-            <p class="eyebrow">NOURRIR SA FOI</p>
-            <h2>Des paroles qui<br /><em>font grandir.</em></h2>
+            <p class="eyebrow">MOFON'AINA</p>
+            <h2>Tenin'Andriamanitra<br /><em>mampahery </em></h2>
         </div>
-        <a class="under-link" href="#messages"
-            >Tous les messages <span>↗</span></a
-        >
+        <a class="under-link" href="#messages">Tous les messages <span>↗</span></a>
     </div>
     <div class="sermon-grid">
-        {% for sermon in sermons %}
+        {% for message in messages %}
         <article class="sermon-card">
             <div class="sermon-art">
-                <span>MESSAGE · {{ sermon.preached_on|date:"d.m.Y" }}</span
-                ><b>ÉCOUTER<br />LA PAROLE</b>
+                <a href="{% url 'message_detail' message.pk %}" class="btn-detail">
+
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <i class="fa-solid fa-circle-arrow-right" style="font-size: 10px;"></i>
+                        <span class="suite">Lire la suite</span>
+                    </div>
+                </a>
+                <span class="sermon-text">
+                    {{ message.contenu|truncatewords:100 }}
+                </span>
+                <b>
+                    <span class="sujet">
+                        {{ message.sujet }}
+                    </span>
+                </b>
             </div>
             <div class="sermon-meta">
-                <h3>{{ sermon.title }}</h3>
-                <p>{{ sermon.speaker }}</p>
+                <h3>{{ message.date_creation|date:"d.m.Y" }}</h3>
+                <p>{{ message.verset }}</p>
             </div>
         </article>
+
         {% empty %}
         <article class="sermon-card">
             <div class="sermon-art art-one">
-                <span>MESSAGE · À DÉCOUVRIR</span><b>UNE FOI<br />QUI AVANCE</b>
+                <span>MESSAGE · À DÉCOUVRIR</span>
+                <b>UNE FOI<br>QUI AVANCE</b>
             </div>
             <div class="sermon-meta">
                 <h3>La foi au quotidien</h3>
                 <p>Nos enseignements</p>
             </div>
         </article>
-        <article class="sermon-card">
+        {% endfor %}
+        <!-- <article class="sermon-card">
             <div class="sermon-art art-two">
-                <span>MESSAGE · À DÉCOUVRIR</span><b>VIVRE<br />L'ESPÉRANCE</b>
+                <span>
+                    {{ message.contenu|truncatewords:100 }}
+                </span>
+                <b>VIVRE<br />L'ESPÉRANCE</b>
             </div>
             <div class="sermon-meta">
                 <h3>Une espérance solide</h3>
                 <p>Nos enseignements</p>
             </div>
-        </article>
+        </article> -->
+        <!--         
         <article class="sermon-card">
             <div class="sermon-art art-three">
                 <span>MESSAGE · À DÉCOUVRIR</span><b>GRANDIR<br />ENSEMBLE</b>
@@ -183,7 +189,8 @@
                 <p>Nos enseignements</p>
             </div>
         </article>
-        {% endfor %}
+         -->
+
     </div>
 </section>
 <section class="events section" id="evenements">
@@ -198,8 +205,7 @@
         {% for event in events %}
         <article class="event-row">
             <div class="event-date">
-                <b>{{ event.date|date:"d" }}</b
-                ><span>{{ event.date|date:"M Y" }}</span>
+                <b>{{ event.date|date:"d" }}</b><span>{{ event.date|date:"M Y" }}</span>
             </div>
             <div>
                 <h3>{{ event.title }}</h3>
@@ -228,9 +234,7 @@
 <section class="closing">
     <p class="eyebrow light">ET SI C'ÉTAIT LE DÉBUT DE QUELQUE CHOSE ?</p>
     <h2>Votre histoire a<br /><em>sa place ici.</em></h2>
-    <a class="btn btn-gold" href="{% url 'contact' %}"
-        >Faisons connaissance <span>↗</span></a
-    >
+    <a class="btn btn-gold" href="{% url 'contact' %}">Faisons connaissance <span>↗</span></a>
 </section>
 <script src="{% static 'js/slider1.js' %}"></script>
 

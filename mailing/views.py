@@ -1,4 +1,3 @@
-
 from django.shortcuts import render
 from django.contrib import messages
 from django.conf import settings
@@ -7,8 +6,10 @@ from django.views.decorators.http import require_http_methods
 from mailjet_rest import Client
 from django.db.models import Q
 import logging
-
 from .forms import EmailForm
+from django.utils import timezone
+from .models import Message
+
 
 logger = logging.getLogger(__name__)
 
@@ -25,7 +26,14 @@ def index(request):
         if form.is_valid():
 
             sujet = form.cleaned_data["sujet"]
-            message = form.cleaned_data["message"]
+            verset = form.cleaned_data["verset"]
+            contenu = form.cleaned_data["message"]
+
+            message_obj = Message.objects.create(
+            sujet=sujet,
+            verset=verset,
+            contenu=contenu,
+            )
 
             # Récupérer les utilisateurs ayant une adresse e-mail
             # et ayant accepté de recevoir les communications.
@@ -73,7 +81,7 @@ def index(request):
                             for email in groupe
                         ],
                                 "Subject": sujet,
-                                "TextPart": message
+                                "TextPart": f"{verset}\n\n{contenu}"
                             }]
                         }
 
@@ -97,6 +105,21 @@ def index(request):
                             raise Exception(
                                 "Mailjet n'a pas accepté le groupe."
                             )
+                            
+                            
+                    # ==================================
+                    # ENREGISTRER LE STATUT DU MESSAGE
+                    # ==================================
+
+                    message_obj.envoye = True
+                    message_obj.nombre_destinataires = len(destinataires)
+                    message_obj.date_envoi = timezone.now()
+
+                    message_obj.save()
+                    
+                    # ==================================
+                    # CONFIRMATION DE L'ENVOI
+                    # ==================================
 
                     messages.success(
                         request,
@@ -115,5 +138,16 @@ def index(request):
                     )
 
     return render(request, "mailing/index.html", {
-        "form": form
+        "form": form,
     })
+    
+    
+    
+from django.shortcuts import render, get_object_or_404
+from .models import Message
+
+def message_detail(request, pk):
+    message = get_object_or_404(Message, pk=pk)
+    return render(request, 'mailing/message_detail.html', {
+        'message': message
+})

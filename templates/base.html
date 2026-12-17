@@ -17,8 +17,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" />
 </head>
 {% include 'header.html' %}
-{% if messages %}<div class="flash-wrap">{% for message in messages %}<p class="flash">{{ message }}</p>{% endfor %}
-</div>{% endif %}
+
 <main>{% block content %}{% endblock %}</main>
 {% include 'footer.html' %}
 

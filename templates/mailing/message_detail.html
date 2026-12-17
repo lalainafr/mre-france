@@ -1,0 +1,58 @@
+{% extends "base-account.html" %}
+{% load static %}
+{% block title %}Message detail{% endblock %}
+
+{% block content %}
+
+
+<div class="container-fluid mailing-detail">
+
+    <div class="message-card">
+
+        <!-- En-tête -->
+        <div class="message-header">
+
+            <img src="{% static 'img/logo.png' %}" alt="Message" class="message-icon">
+            <br>
+            <span class="message-category">MOFON'AINA ISAN'ANDRO</span>
+
+            <span class="small"> {{ message.date_creation|date:"d.m.Y" }}</span>
+
+            <span> <img src="{% static 'img/calendrier.jpg' %}" alt="Message" style="width: 30px;border-radius: 10%">
+            </span>
+            <br>
+            <br>
+
+            <h1 style="font-weight: 500; letter-spacing: 10px;">{{ message.sujet }}</h1>
+
+            <div class="message-infos">
+                <br>
+                {% if message.verset %}
+                <span>
+                    <img src="{% static 'img/bible.jpg' %}" alt="Message" style="width: 30px; border-radius: 10%;">
+
+                    {{ message.verset }}</span>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <div class="message-divider"></div>
+
+        <!-- Contenu -->
+        <div class="message-contenu">
+            {{ message.contenu|linebreaks }}
+        </div>
+
+        <!-- Retour -->
+        <div class="message-footer">
+            <a href="{% url 'home' %}" class="btn-message">
+                ← Retour à l'accueil
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

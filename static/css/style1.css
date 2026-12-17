@@ -107,7 +107,7 @@
     position: absolute;
     right: 50px;
     top: 50%;
-    transform: translateY(-50%);
+    transform: translateY(-80%);
     width: 300px;
     display: flex;
     justify-content: center;
@@ -143,6 +143,7 @@
      /* max-width: 680px; */
      margin-top: -10px
  }
+
 
  .eyebrow {
      font-size: 8px;
@@ -194,7 +195,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #f3f4f6;
+    /* background: #f3f4f6; */
+    background: var(--cream);
     padding: 30px 15px;
 }
 
@@ -203,7 +205,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #f3f4f6;
+    background: var(--cream);
+    /* background: #f3f4f6; */
     padding: 30px 15px;
 }
 .pwd-change {
@@ -479,6 +482,142 @@
      margin-bottom: 7px
  }
 
+/* PAGE */
+.mailing-detail {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center; /* Centre horizontalement */
+    align-items: center;     /* Centre verticalement */
+    padding: 30px 20px;
+    box-sizing: border-box;
+    background-color:var(--cream)
+
+
+}
+
+/* CARTE */
+.message-card {
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+}
+/* EN-TÊTE */
+.message-header {
+    text-align: center;
+}
+
+.message-icon {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    border-radius: 0; /* Affiche l'image sans la découper en cercle */
+    margin-bottom: 15px;
+}
+
+.message-category {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #c16b58;
+    margin-bottom: 15px;
+}
+.suite{
+    display: block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #efb4aa !important;
+}
+
+.sujet{
+    font-size: 14px !important;
+    color: #f6f3f2 ;
+    font-family: var(--sans);
+    font-weight: 700;
+
+
+}
+
+
+.message-header h1 {
+    font-family: var(--serif);
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 400;
+    color: #37312e;
+    margin-bottom: 20px;
+}
+
+.message-infos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 13px;
+    color: #888078;
+}
+
+/* SÉPARATEUR */
+.message-divider {
+    width: 65px;
+    height: 2px;
+    background: #dc6a59;
+    margin: 35px auto;
+}
+
+/* TEXTE */
+.message-contenu {
+    font-size: 16px;
+    line-height: 2;
+    color: #514d4c;
+    overflow-wrap: break-word;
+    flex: 1;
+}
+
+.message-contenu p {
+    margin-bottom: 22px;
+}
+
+/* SIGNATURE */
+.message-signature {
+    text-align: center;
+    margin-top: 40px;
+    font-family: var(--serif);
+    font-size: 23px;
+    font-style: italic;
+    color: #c16b58;
+}
+
+/* BOUTON */
+.message-footer {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.btn-message {
+    display: inline-block;
+    background: #514d4c;
+    color: white;
+    padding: 13px 28px;
+    border-radius: 7px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.btn-message:hover {
+    background: #9a8a87;
+    color: white;
+    transform: translateY(-2px);
+}
+
+
+
+.sermon-text {
+    white-space: normal;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+
  .sermon-grid {
      display: grid;
      grid-template-columns: repeat(3, 1fr);
@@ -487,22 +626,35 @@
 
  .sermon-art {
      height: 260px;
-     background: linear-gradient(145deg, #424d46, #18221e);
+     background: linear-gradient(145deg, #757474, #494848);
+     /* background: linear-gradient(145deg, #424d46, #18221e); */
      padding: 22px;
      display: flex;
      flex-direction: column;
      justify-content: space-between;
-     color: #e8e1d3
+     color: #e8e1d3;
+     min-height: 300px;
+     border-radius:3%;
+     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+
  }
+
+ .sermon-art:hover {
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    transform: translateY(-5px);
+}
 
  .sermon-art span {
      font-size: 8px;
-     letter-spacing: 1.6px
+     letter-spacing: 1px;
+     white-space: pre-line;
  }
 
  .sermon-art b {
-     font: 400 33px/1.05 var(--serif);
-     letter-spacing: 1px
+     font: 400 22px/1.05 var(--serif);
+     letter-spacing: 2px;
  }
 
  .art-two {
@@ -518,7 +670,7 @@
  }
 
  .sermon-meta h3 {
-     font-size: 20px
+     font-size: 15px
  }
 
  .sermon-meta p,

@@ -24,14 +24,14 @@
             </div>
             <br>
             <div>
-                <a href="{% url 'accounts:profile' %}" class="btn btn-primary">Gérer mon profil</a>
+                <a href="{% url 'accounts:profile' %}" class="btn btn-message">Gérer mon profil</a>
             </div>
         </div>
         <div class="row g-4">
             <div class="col-md-6">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body p-4">
-                        <div class="text-primary mb-3">MON COMPTE</div>
+                        <div class="text-primary mb-3" style="letter-spacing: 10px;">MON COMPTE</div>
                         <h2 class="h5">Informations personnelles</h2>
                         <p class="mb-1"><strong>Utilisateur :</strong> {{ user.username }}</p>
                         <p class="mb-1"><strong>E-mail :</strong> {{ user.email|default:"Non renseigné" }}</p>
@@ -42,10 +42,10 @@
             <div class="col-md-6">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body p-4">
-                        <div class="text-primary mb-3">SÉCURITÉ</div>
+                        <div class="text-primary mb-3" style="letter-spacing: 10px;">SÉCURITÉ</div>
                         <h2 class="h5">Mot de passe</h2>
                         <p class="text-secondary">Pensez à utiliser un mot de passe long et unique.</p><a
-                            href="{% url 'accounts:password_change' %}" class="btn btn-outline-primary">Modifier mon mot
+                            href="{% url 'accounts:password_change' %}" class="btn btn-message">Modifier mon mot
                             de
                             passe</a>
                     </div>

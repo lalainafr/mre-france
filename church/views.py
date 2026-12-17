@@ -3,12 +3,20 @@ from django.core.mail import send_mail
 from django.shortcuts import render, redirect
 from django.conf import settings
 from .models import Event, Sermon
+from mailing.models import Message
+
 
 def home(request):
-    return render(request, "church/home.html", {
-        "events": Event.objects.filter(published=True)[:3],
-        "sermons": Sermon.objects.filter(published=True)[:3],
-    })
+
+    messages_list = Message.objects.order_by('-date_creation')[:3]
+
+    context = {
+        'messages': messages_list,
+        # "events": Event.objects.filter(published=True)[:3],
+        # "sermons": Sermon.objects.filter(published=True)[:3],
+    }
+
+    return render(request, "church/home.html", context)
 
 def contact(request):
     if request.method == "POST":

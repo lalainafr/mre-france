@@ -14,8 +14,6 @@
                     <p id="sliderText">Vavaka sy <br>fiainam-bavaka</p>
                 </div>
             </div>
-            <br />
-
         </h5>
 
         <!-- </h1> -->
@@ -48,12 +46,18 @@
 </section>
 <section class="intro section" id="eglise">
     <div class="intro-label">
-        <span class="eyebrow">NOTRE CŒUR</span><span class="vertical-line"></span><span class="muted">01 — QUI NOUS
-            SOMMES</span>
+        <span class="eyebrow">NY ANTOM-PISIANAY</span><span class="vertical-line"></span><span class="muted">NY
+            FIANGONANA</span>
     </div>
     <div class="intro-main">
-        <h2>Plus qu'un lieu.<br /><em>Une famille.</em></h2>
+        <h2>Miantehitra amin'ny.<br /><em>Fanahy Masina.</em></h2>
+
+
         <div class="intro-text">
+            <div>
+                <img src="{% static 'img/logo.png' %}" alt="Logo" style="width: 200px;" />
+            </div>
+            <br><br>
             <p>
                 Nous sommes une église évangélique contemporaine, passionnée par
                 Jésus et convaincue que chaque personne a une place dans la
@@ -63,29 +67,102 @@
                 Nous croyons en une foi authentique, une louange vivante et une
                 communauté qui prend soin les uns des autres.
             </p>
-            <a class="under-link" href="{% url 'contact' %}">En savoir plus sur nous <span>↗</span></a>
+            <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum voluptatum dolorem consectetur quam, quo
+                placeat unde sequi suscipit expedita optio, velit itaque necessitatibus? Consequuntur provident eos
+                mollitia, nemo at delectus.
+            </p>
+
+            <a class="under-link" href="{% url 'contact' %}">Momba ny fiangonana <span>↗</span></a>
         </div>
     </div>
 </section>
-<section class="gather section" id="rencontres">
-    <div class="gather-image"></div>
-    <div class="gather-content">
-        <p class="eyebrow light">VOTRE DIMANCHE COMMENCE ICI</p>
-        <h2>Il y a une<br /><em>place pour vous.</em></h2>
-        <p>
-            Venez comme vous êtes. Que vous découvriez la foi ou que vous
-            cherchiez une nouvelle famille spirituelle, nous serons heureux de
-            vous accueillir.
-        </p>
-        <div class="service-info">
-            <div>
-                <small>NOTRE RENDEZ-VOUS</small><strong>Chaque dimanche</strong>
+
+<section class="container-fluid py-5 bg-light" id="rencontres">
+
+    <div class="section-head mx-5 px-5">
+        <div class="mx-5 px-5">
+            <p class="eyebrow">FOTOAM-BAVAKA</p>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <!-- PHOTO À GAUCHE -->
+            <div class="col-12 col-md-6">
+                <div class="gather-photo-card">
+                    <img src="{% static 'img/culte.png' %}" alt="Rencontre et culte du dimanche"
+                        class="img-fluid gather-photo">
+
+                    <div class="gather-photo-label">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <span>Fiangonana MRE France Les Messagers</span>
+                    </div>
+                </div>
             </div>
-            <div><small>HEURE</small><strong>10h00</strong></div>
+
+            <!-- CONTENU À DROITE -->
+            <div class="col-12 col-md-6">
+
+                <div class="gather-content-card">
+
+                    <span class="gather-eyebrow">
+                        <span></span>
+                        MANOMBOKA ETO NY ALAHADINAO
+                    </span>
+
+                    <h2 class="gather-title">
+                        Misy toerana sy anjara<br>
+                        <em>manokana ho anao.</em>
+                    </h2>
+
+                    <p class="gather-description">
+                        Tongava amin'ny maha anao anao. Na lasa lavitra ny fiainanao ara-panahy, na vao mianatra maraka
+                        amin'Andriamanitra ianao. Fifaliana ho anay ny handray anao. Hifampitantana isika
+                        mandram-pahatongan'i Jesosy eny am rahon'ny lanitra.
+                    </p>
+
+                    <!-- INFORMATIONS -->
+                    <div class="gather-details">
+
+                        <div class="gather-detail">
+                            <div class="gather-icon">
+                                <i class="fa-regular fa-calendar"></i>
+                            </div>
+                            <div>
+                                <small>NY FOTOANANTSIKA</small>
+                                <strong>Isaky ny alahady </strong>
+                            </div>
+                        </div>
+
+                        <div class="gather-detail">
+                            <div class="gather-icon">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <div>
+                                <small>ORA</small>
+                                <strong>3h00 (hariva)</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- BOUTON -->
+                    <a class="gather-button" href="{% url 'contact' %}">
+                        Hifandray amin'ny fiangonana
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
         </div>
-        <a class="btn btn-outline" href="{% url 'contact' %}">Préparer ma visite <span>↗</span></a>
     </div>
+
 </section>
+
+
 <section class="values section">
     <div class="values-heading">
         <p class="eyebrow">CE QUI NOUS ANIME</p>
@@ -125,10 +202,12 @@
     <div class="section-head">
         <div>
             <p class="eyebrow">MOFON'AINA</p>
+            <br>
             <h2>Tenin'Andriamanitra<br /><em>mampahery </em></h2>
         </div>
         <a class="under-link" href="{% url 'liste_messages'%}">Tous les messages <span>↗</span></a>
     </div>
+
     <div class="sermon-grid">
         {% for message in messages %}
         <article class="sermon-card">
@@ -140,8 +219,8 @@
                         <span class="suite">Lire la suite</span>
                     </div>
                 </a>
-                <span class="sermon-text">
-                    {{ message.contenu|truncatewords:100 }}
+                <span class="sermon-text" style="letter-spacing: 3px;">
+                    <p>{{ message.verset }}</p>
                 </span>
                 <b>
                     <span class="sujet">
@@ -151,7 +230,7 @@
             </div>
             <div class="sermon-meta">
                 <h3>{{ message.date_creation|date:"d.m.Y" }}</h3>
-                <p>{{ message.verset }}</p>
+
             </div>
         </article>
 
@@ -193,6 +272,7 @@
 
     </div>
 </section>
+
 <section class="events section" id="evenements">
     <div class="section-head">
         <div>

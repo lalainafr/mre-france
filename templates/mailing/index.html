@@ -4,18 +4,23 @@
 
 {% block content %}
 
-<div class="container-fluid d-flex justify-content-center align-items-center min-vh-100 mailing-form">
+<div class="mailing-wrapper">
 
+    <div class="mailing-card">
 
-    <div class="card shadow-sm border-0 p-4" style="width: 100%; max-width: 480px; border-radius: 12px;">
+        <!-- En-tête -->
+        <div class="mailing-header">
+            <div class="mailing-icon">
+                <i class="fas fa-paper-plane"></i>
+            </div>
 
-        <h4 class="text-center mb-4">
-            <spam>
-                <img src="{% static 'img/message.jpg' %}" alt="..." style="width: 60px; " />
-            </spam>
-            Envoyer un message
-        </h4>
+            <h4>Envoyer un message</h4>
+            <p>
+                Communiquez facilement avec les membres de votre communauté.
+            </p>
+        </div>
 
+        <!-- Messages Django -->
         {% if messages %}
         {% for message in messages %}
         <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
@@ -25,35 +30,247 @@
         {% endfor %}
         {% endif %}
 
-
+        <!-- Formulaire -->
         <form method="POST">
             {% csrf_token %}
 
-            <div class="mb-3">
-                <label class="form-label">Sujet</label>
-                <input type="text" name="sujet" class="form-control" required>
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="fas fa-heading me-2"></i>Sujet
+                </label>
+                <input type="text" name="sujet" class="form-control" placeholder="Objet de votre message" required>
             </div>
 
-            <div class="mb-3">
-                <label class="form-label">Verset</label>
-                <textarea name="verset" class="form-control" rows="4" required></textarea>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Message</label>
-                <textarea name="message" class="form-control" rows="6" required></textarea>
-            </div>
-
-            <div class="alert alert-secondary text-secondary">
-                Ce message sera envoyé aux utilisateurs actifs
-                ayant accepté de recevoir les communications.
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="fas fa-book-open me-2"></i>Verset
+                </label>
+                <textarea name="verset" class="form-control" rows="3" placeholder="Saisissez le verset..."
+                    required></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary w-100">
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="fas fa-align-left me-2"></i>Message
+                </label>
+                <textarea name="message" class="form-control" rows="5" placeholder="Rédigez votre message ici..."
+                    required></textarea>
+            </div>
+
+            <!-- Information destinataires -->
+            <div class="recipient-info">
+                <div class="info-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div>
+                    <strong>Destinataires</strong>
+                    <p>
+                        Ce message sera envoyé aux utilisateurs actifs
+                        ayant accepté de recevoir les communications.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bouton -->
+            <button type="submit" class="btn-send">
+                <i class="fas fa-paper-plane me-2"></i>
                 Envoyer à tous les utilisateurs
             </button>
+
         </form>
+
+        <div class="mailing-footer">
+            <i class="fas fa-shield-alt me-1"></i>
+            Communication réservée aux membres autorisés.
+        </div>
 
     </div>
 
 </div>
+
+<style>
+    /* Fond général */
+    .mailing-wrapper {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 45px 20px;
+        background: #f4f1e9;
+
+    }
+
+    /* Carte */
+    .mailing-card {
+        width: 100%;
+        max-width: 560px;
+        padding: 38px;
+        background: #ffffff;
+        border: 1px solid #e9edf2;
+        border-radius: 16px;
+        box-shadow: 0 8px 35px rgba(30, 45, 65, 0.045);
+    }
+
+    /* En-tête */
+    .mailing-header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .mailing-icon {
+        width: 64px;
+        height: 64px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto 18px;
+        border-radius: 18px;
+        background: #eef3fb;
+        color: #355b91;
+        font-size: 25px;
+    }
+
+    .mailing-header h4 {
+        color: #243247;
+        font-size: 23px;
+        font-weight: 650;
+        margin-bottom: 9px;
+    }
+
+    .mailing-header p {
+        color: #8792a2;
+        font-size: 13px;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    /* Labels */
+    .mailing-card .form-label {
+        display: block;
+        color: #344256;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 9px;
+    }
+
+    .mailing-card .form-label i {
+        color: #7890ae;
+    }
+
+    /* Champs */
+    .mailing-card .form-control {
+        border: 1px solid #e2e7ee;
+        border-radius: 9px;
+        padding: 12px 14px;
+        font-size: 13px;
+        color: #344256;
+        background: #fcfdff;
+        box-shadow: none;
+        transition: all .2s ease;
+    }
+
+    .mailing-card .form-control::placeholder {
+        color: #b0b9c5;
+    }
+
+    .mailing-card .form-control:focus {
+        border-color: #829bbd;
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(75, 112, 160, 0.08);
+    }
+
+    .mailing-card textarea {
+        resize: vertical;
+    }
+
+    /* Information destinataires */
+    .recipient-info {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        padding: 16px;
+        margin-bottom: 25px;
+        background: #f7f9fc;
+        border: 1px solid #e9edf3;
+        border-radius: 10px;
+    }
+
+    .info-icon {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 9px;
+        background: #eaf0f8;
+        color: #58769d;
+        font-size: 14px;
+    }
+
+    .recipient-info strong {
+        color: #344256;
+        font-size: 12px;
+    }
+
+    .recipient-info p {
+        margin: 4px 0 0;
+        color: #8792a2;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    /* Bouton */
+    .btn-send {
+        width: 100%;
+        padding: 13px 18px;
+        border: 1px solid #344f75;
+        border-radius: 9px;
+        background: #344f75;
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: .2px;
+        transition: all .25s ease;
+    }
+
+    .btn-send:hover {
+        background: #263d5e;
+        border-color: #263d5e;
+        transform: translateY(-1px);
+        box-shadow: 0 5px 14px rgba(52, 79, 117, .15);
+    }
+
+    .btn-send:active {
+        transform: translateY(0);
+    }
+
+    /* Pied de carte */
+    .mailing-footer {
+        margin-top: 24px;
+        padding-top: 17px;
+        border-top: 1px solid #edf0f4;
+        text-align: center;
+        color: #a0a9b5;
+        font-size: 11px;
+    }
+
+    /* Responsive */
+    @media (max-width: 576px) {
+        .mailing-wrapper {
+            padding: 25px 14px;
+            align-items: flex-start;
+        }
+
+        .mailing-card {
+            padding: 25px 20px;
+            border-radius: 13px;
+        }
+
+        .mailing-header h4 {
+            font-size: 21px;
+        }
+    }
+</style>
+
 {% endblock %}

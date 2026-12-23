@@ -146,6 +146,165 @@
  }
 
 
+
+/* RADIO */
+
+
+
+ .mre-player {
+    padding: 22px;
+    background: linear-gradient(135deg, #142c4d, #315f91);
+    color: white;
+    border-radius: 18px;
+    max-width: 900px;
+    margin: 25px auto;
+    box-shadow: 0 12px 30px rgba(20, 40, 70, .18);
+}
+
+.mre-player-header,
+.mre-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.mre-player-header>i {
+    font-size: 30px;
+    color: #e5c27b;
+}
+
+.mre-player-header div,
+.mre-status {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+.mre-player-header small,
+.mre-status small {
+    color: #c4d0df;
+    font-size: 12px;
+}
+
+.mre-live {
+    color: #8df0b1;
+    font-size: 11px;
+}
+
+.mre-controls {
+    margin-top: 22px;
+    padding: 15px;
+    background: rgba(255, 255, 255, .1);
+    border-radius: 14px;
+}
+
+#mrePlay {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #e5c27b;
+    color: #142c4d;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+#mreVolume {
+    width: 75px;
+    accent-color: #e5c27b;
+}
+
+@media(max-width:450px) {
+    .mre-player {
+        padding: 15px;
+    }
+
+    .mre-controls {
+        gap: 10px;
+        sty
+    }
+
+    #mreVolume {
+        width: 50px;
+    }
+}
+
+               
+
+
+.radio-player iframe {
+    width: 100%;
+    height: 450px;
+    border: none;
+}
+
+/* Désactiver les interactions sur le lecteur */
+.radio-player iframe {
+    pointer-events: none;
+}
+
+/* Attention : cette méthode désactive aussi Play et Volume */
+.radio-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf3f9;
+    color: #315f91;
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+.btn-youtube {
+    background: #fff;
+    color: #d62929;
+    border: 1px solid #e8dada;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all .25s ease;
+}
+
+.btn-youtube:hover {
+    background: #d62929;
+    border-color: #d62929;
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(214, 41, 41, .16);
+    transform: translateY(-2px);
+}
+
+.radio-player {
+    width: 100%;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 10px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    overflow: hidden;
+}
+
+.radio-player iframe {
+    display: block;
+    width: 100%;
+    min-height: 500px;
+    border: none;
+    border-radius: 10px;
+}
+
+
+
+.radio-player:hover {
+    box-shadow:
+        0 5px 12px rgba(30, 50, 80, 0.05),
+        0 15px 35px rgba(30, 50, 80, 0.12);
+    transform: translateY(-2px);
+}
+
+
  .eyebrow {
      font-size: 8px;
      letter-spacing: 6px;
@@ -694,8 +853,6 @@
     padding: 30px 20px;
     box-sizing: border-box;
     background-color:var(--cream)
-
-
 }
 
 /* CARTE */
@@ -754,10 +911,14 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-
-
 }
 
+
+/* 
+====================
+DEBUT SECTION MESSAGE 
+====================
+*/
 
 .message-header h1 {
     font-family: var(--serif);
@@ -829,7 +990,19 @@
     transform: translateY(-2px);
 }
 
+/* 
+====================
+FIN SECTION MESSAGE 
+====================
+*/
 
+
+
+/* 
+====================
+DEBUT SECTION SERMON 
+====================
+*/
 
 .sermon-text {
     white-space: normal;
@@ -914,6 +1087,19 @@
      color: #85857d
  }
 
+/* 
+====================
+FIN SECTION SERMON 
+====================
+*/
+
+
+/* 
+====================
+DEBUT SECTION EVENT 
+====================
+*/
+
  .events {
      background: #efede6;
      padding-top: 95px;
@@ -969,6 +1155,13 @@
      font-size: 18px;
      color: #a88b5d
  }
+
+
+ /* 
+====================
+FIN SECTION EVENT 
+====================
+*/
 
  .closing {
      text-align: center;

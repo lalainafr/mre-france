@@ -13,7 +13,7 @@
         <a href="{% url 'home' %}#eglise">Fiangonana</a>
         <a href="{% url 'home' %}#rencontres">Fotoam-bavaka</a>
         <a href="{% url 'home' %}#messages">Mofon'aina</a>
-        <a href="{% url 'home' %}#evenements">Événements</a>
+        <a href="{% url 'home' %}#evenements">Direct & replay</a>
 
         {% if user.is_authenticated %}
         <form method="post" action="{% url 'accounts:logout' %}">

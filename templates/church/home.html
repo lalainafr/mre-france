@@ -165,6 +165,19 @@
 
 <section class="values section">
     <div class="values-heading">
+        <p class="eyebrow">TORITENY - FOTOAM-BAVAKA - HIRAHIRA - VAVAKA</p>
+        <h2>Ahafahanao <br /><em>mihaino - mijery - mivavaka.</em></h2>
+    </div>
+
+    <div>
+
+
+
+
+    </div>
+</section>
+<!-- <section class="values section">
+    <div class="values-heading">
         <p class="eyebrow">CE QUI NOUS ANIME</p>
         <h2>Ensemble, avançons<br /><em>avec intention.</em></h2>
     </div>
@@ -197,7 +210,7 @@
             </p>
         </article>
     </div>
-</section>
+</section> -->
 <section class="sermons section" id="messages">
     <div class="section-head">
         <div>
@@ -274,6 +287,450 @@
 </section>
 
 <section class="events section" id="evenements">
+    <!-- ================= MRE WEBRADIO ================= -->
+
+    <section class="mre-radio-section">
+
+        <!-- EN-TÊTE -->
+        <div class="mre-header text-center mb-4">
+
+            <span class="mre-badge">
+                <i class="fa-solid fa-radio me-2"></i>
+                MRE FRANCE LES MESSAGERS
+            </span>
+
+            <h3 class="mre-title mt-3">
+                Retrouvez-nous <span>en direct & replay</span>
+            </h3>
+            <div>
+                <div>
+                    <p class="eyebrow" class="mre-description"> WEB RADIO - CHAINE YOUTUBE - PAGE FACEBOOK <br>
+                        MRE PARIS LES MESSAGERS.
+                        <br>
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- RESEAUX SOCIAUX -->
+        <div class="mre-social-links">
+
+            <!-- YOUTUBE -->
+            <a href="https://www.youtube.com/@MREFRANCELESMESSAGERS" target="_blank" rel="noopener noreferrer"
+                class="mre-social-btn mre-youtube">
+
+                <span class="mre-social-icon">
+                    <i class="fa-brands fa-youtube"></i>
+                </span>
+
+                <span class="mre-social-text">
+                    <strong>YouTube</strong>
+                    <small>Retrouvez nos cultes en replay</small>
+                </span>
+
+                <i class="fa-solid fa-arrow-up-right-from-square mre-external"></i>
+
+            </a>
+
+
+            <!-- FACEBOOK -->
+            <a href="https://m.facebook.com/mrefrance.lesmessagers/" target="_blank" rel="noopener noreferrer"
+                class="mre-social-btn mre-facebook">
+
+                <span class="mre-social-icon">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </span>
+
+                <span class="mre-social-text">
+                    <strong>Facebook</strong>
+                    <small>Suivez nos cultes en direct</small>
+                </span>
+
+                <i class="fa-solid fa-arrow-up-right-from-square mre-external"></i>
+
+            </a>
+
+        </div>
+
+
+        <!-- WEBRADIO -->
+        <div class="mre-radio-card mt-4">
+
+            <div class="mre-radio-heading">
+
+                <div class="mre-radio-logo">
+                    <img src="{% static 'img/logo.png'%}" alt="" style="width: 70px;">
+                </div>
+
+                <div class="mre-radio-info mx-2">
+                    <div>
+                        <span class="mre-social-text">
+                            <strong>Web radio</strong>
+                        </span>
+
+                        <span class="mre-social-text">
+
+                            <small>Ilay radio kristiana miaraka aminao · 7j/7 · 24h/24</small>
+                        </span>
+                    </div>
+                </div>
+
+                <span class="mre-live">
+                    <span class="mre-live-dot"></span>
+                    EN LIGNE
+                </span>
+
+            </div>
+
+            <!-- radio -->
+            <audio id="mreAudio" preload="none">
+                <source src="https://listen.radioking.com/radio/62953/stream/100504" type="audio/mpeg">
+            </audio>
+
+            <div class="mre-player">
+                <div class="mre-player-header">
+                    <div>
+                        <span class="mre-social-text">
+                            <small style="letter-spacing: 5px;">VAVAKA - HIRAHIRA - TORITENY - FOTOAM-BAVAKA</small>
+                        </span>
+                    </div>
+                    <span class="mre-live">● LIVE</span>
+                </div>
+
+                <div class="mre-controls">
+                    <button id="mrePlay" type="button">
+                        <i class="fa-solid fa-play"></i>
+                    </button>
+
+                    <div class="mre-status">
+                        <strong id="mreStatus">Prêt à écouter</strong>
+                        <small>MRE France Les Messagers</small>
+                    </div>
+
+                    <i class="fa-solid fa-volume-high"></i>
+                    <input id="mreVolume" type="range" min="0" max="1" step="0.05" value="0.8">
+                </div>
+            </div>
+
+            <!-- JS radio  -->
+            <script>
+                const audio = document.getElementById('mreAudio');
+                const play = document.getElementById('mrePlay');
+                const status = document.getElementById('mreStatus');
+                const volume = document.getElementById('mreVolume');
+
+                audio.volume = 0.8;
+
+                play.addEventListener('click', async () => {
+                    if (audio.paused) {
+                        status.textContent = 'Connexion...';
+                        try {
+                            await audio.play();
+                        } catch (e) {
+                            status.textContent = 'Erreur de lecture';
+                        }
+                    } else {
+                        audio.pause();
+                    }
+                });
+
+                audio.addEventListener('playing', () => {
+                    play.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                    status.textContent = 'En direct';
+                });
+
+                audio.addEventListener('pause', () => {
+                    play.innerHTML = '<i class="fa-solid fa-play"></i>';
+                    status.textContent = 'En pause';
+                });
+
+                audio.addEventListener('waiting', () => {
+                    status.textContent = 'Chargement...';
+                });
+
+                audio.addEventListener('error', () => {
+                    status.textContent = 'Flux inaccessible';
+                });
+
+                volume.addEventListener('input', () => {
+                    audio.volume = Number(volume.value);
+                });
+            </script>
+
+        </div>
+
+    </section>
+
+    <!-- CSS radio  -->
+    <style>
+        /* ================= CONTAINER ================= */
+
+        .mre-radio-section {
+            max-width: 850px;
+            margin: 25px auto;
+            padding: 25px;
+            font-family: inherit;
+            color: #25334b;
+        }
+
+        /* ================= HEADER ================= */
+
+        .mre-header {
+            padding: 15px 10px 20px;
+        }
+
+        .mre-badge {
+            display: inline-block;
+            background: #edf2f9;
+            color: #254c7c;
+            padding: 8px 17px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .mre-title {
+            font-size: clamp(25px, 4vw, 36px);
+            font-weight: 800;
+            color: #172b4d;
+            letter-spacing: -.8px;
+        }
+
+        .mre-title span {
+            color: #bd9852;
+        }
+
+        .mre-description {
+            color: #7b8798;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-top: 12px;
+        }
+
+
+        /* ================= SOCIAL BUTTONS ================= */
+
+        .mre-social-links {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .mre-social-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 17px 18px;
+            text-decoration: none !important;
+            background: #fff;
+            border: 1px solid #e8edf3;
+            border-radius: 15px;
+            color: #26364e;
+            transition: all .3s ease;
+            box-shadow: 0 5px 18px rgba(20, 40, 70, .04);
+        }
+
+        .mre-social-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(20, 40, 70, .10);
+        }
+
+        .mre-youtube:hover {
+            border-color: #e53935;
+        }
+
+        .mre-facebook:hover {
+            border-color: #1877f2;
+        }
+
+        .mre-social-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            font-size: 25px;
+        }
+
+        .mre-youtube .mre-social-icon {
+            background: #fff0ef;
+            color: #e53935;
+        }
+
+        .mre-facebook .mre-social-icon {
+            background: #edf4ff;
+            color: #1877f2;
+        }
+
+        .mre-social-text {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .mre-social-text strong {
+            font-size: 14px;
+            font-weight: 750;
+        }
+
+        .mre-social-text small {
+            font-size: 11px;
+            color: #8993a2;
+        }
+
+        .mre-external {
+            margin-left: auto;
+            color: #aab4c1;
+            font-size: 12px;
+        }
+
+
+        /* ================= RADIO CARD ================= */
+
+        .mre-radio-card {
+            background: #fff;
+            border: 1px solid #e9edf3;
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 12px 35px rgba(24, 45, 75, .07);
+        }
+
+        .mre-radio-heading {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .mre-radio-logo {
+            width: 55px;
+            height: 55px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            /* background: linear-gradient(135deg, #e2e4e8, #a4a9af); */
+            color: #fff;
+            font-size: 25px;
+        }
+
+        .mre-radio-info {
+            flex: 1;
+        }
+
+        .mre-radio-info h4 {
+            margin: 0 0 5px;
+            font-size: 19px;
+            font-weight: 800;
+            color: #1d3454;
+        }
+
+        .mre-radio-info p {
+            margin: 0;
+            font-size: 12px;
+            color: #8993a2;
+        }
+
+        .mre-live {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 12px;
+            border-radius: 30px;
+            background: #edf9f1;
+            color: #269653;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .mre-live-dot {
+            width: 7px;
+            height: 7px;
+            background: #28b463;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(40, 180, 99, .12);
+        }
+
+        .mre-radio-divider {
+            height: 1px;
+            background: #edf0f4;
+            margin: 20px 0;
+        }
+
+        .mre-radio-subtitle {
+            font-size: 13px;
+            color: #526782;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .radio-player {
+            overflow: hidden;
+            border-radius: 14px;
+            background: #f8fafc;
+            border: 1px solid #e9edf3;
+        }
+
+        .radio-player iframe {
+            display: block;
+            width: 100%;
+            border: 0;
+        }
+
+        .mre-radio-footer {
+            text-align: center;
+            color: #8993a2;
+            font-size: 11px;
+            margin-top: 17px;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 600px) {
+
+            .mre-radio-section {
+                padding: 12px;
+                margin: 15px auto;
+            }
+
+            .mre-social-links {
+                grid-template-columns: 1fr;
+            }
+
+            .mre-radio-card {
+                padding: 15px;
+                border-radius: 16px;
+            }
+
+            .mre-radio-heading {
+                flex-wrap: wrap;
+            }
+
+            .mre-live {
+                margin-left: auto;
+            }
+
+            .mre-radio-info h4 {
+                font-size: 17px;
+            }
+
+            .radio-player iframe {
+                height: 450px;
+            }
+
+        }
+    </style>
+
+</section>
+<!-- <section class="events section" id="evenements">
     <div class="section-head">
         <div>
             <p class="eyebrow">LA VIE DE L'ÉGLISE</p>
@@ -310,7 +767,7 @@
         </article>
         {% endfor %}
     </div>
-</section>
+</section> -->
 <section class="closing">
     <p class="eyebrow light">ET SI C'ÉTAIT LE DÉBUT DE QUELQUE CHOSE ?</p>
     <h2>Votre histoire a<br /><em>sa place ici.</em></h2>
